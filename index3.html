@@ -1,0 +1,934 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juknis Festival PAI 2026</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&amp;family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    .font-display { font-family: 'Playfair Display', Georgia, serif; }
+    .font-body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(16, 185, 129, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(234, 179, 8, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 60% 80%, rgba(16, 185, 129, 0.08) 0%, transparent 50%);
+    }
+
+    .geometric-accent {
+      background-image:
+        linear-gradient(135deg, transparent 40%, rgba(16, 185, 129, 0.04) 40%, rgba(16, 185, 129, 0.04) 60%, transparent 60%);
+    }
+
+    .card-shine {
+      position: relative;
+      overflow: hidden;
+    }
+    .card-shine::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+      transition: left 0.6s;
+    }
+    .card-shine:hover::before { left: 100%; }
+
+    .lomba-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .lomba-card:hover {
+      transform: translateY(-4px);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up {
+      animation: fadeUp 0.7s ease forwards;
+      opacity: 0;
+    }
+    .fade-up-1 { animation-delay: 0.1s; }
+    .fade-up-2 { animation-delay: 0.2s; }
+    .fade-up-3 { animation-delay: 0.3s; }
+    .fade-up-4 { animation-delay: 0.4s; }
+
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .text-shimmer {
+      background: linear-gradient(90deg, #065f46, #10b981, #eab308, #10b981, #065f46);
+      background-size: 200%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color 0.3s;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 2px;
+      background: #10b981;
+      transition: width 0.3s;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s ease;
+    }
+    .accordion-content.open {
+      max-height: 3000px;
+    }
+
+    .ornament-islamic {
+      width: 60px; height: 60px;
+      border: 2px solid rgba(16, 185, 129, 0.2);
+      transform: rotate(45deg);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0f0d; }
+    ::-webkit-scrollbar-thumb { background: #10b981; border-radius: 4px; }
+
+    .tab-btn.active {
+      background: #10b981;
+      color: #021a0f;
+    }
+  </style>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: { 50: '#f0fdf4', 100: '#dcfce7', 800: '#0a2618', 900: '#071a10', 950: '#040d08' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-[#060e0a] text-gray-200 font-body overflow-auto">
+  <div id="app-wrapper" class="w-full h-full overflow-auto">
+   <!-- Navbar -->
+   <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300" style="background: rgba(6,14,10,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(16,185,129,0.1);">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+     <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-lg bg-emerald-600 flex items-center justify-center">
+       <span class="text-white font-display font-bold text-sm">PAI</span>
+      </div>
+      <div>
+       <div id="nav-title" class="font-display font-bold text-emerald-400 text-sm leading-tight">
+        Festival PAI 2026
+       </div>
+       <div id="nav-org" class="text-[10px] text-gray-500">
+        KKGPAI Kecamatan Sukodono
+       </div>
+      </div>
+     </div>
+     <div class="hidden md:flex items-center gap-6 text-sm">
+      <a href="#beranda" class="nav-link text-gray-300 hover:text-emerald-400">Beranda</a> <a href="#lomba" class="nav-link text-gray-300 hover:text-emerald-400">Cabang Lomba</a> <a href="#info" class="nav-link text-gray-300 hover:text-emerald-400">Info Umum</a>
+     </div><button id="mobile-menu-btn" class="md:hidden text-gray-300" aria-label="Menu"> <i data-lucide="menu" style="width:24px;height:24px;"></i> </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-4 space-y-2">
+     <a href="#beranda" class="block py-2 text-sm text-gray-300 hover:text-emerald-400">Beranda</a> <a href="#lomba" class="block py-2 text-sm text-gray-300 hover:text-emerald-400">Cabang Lomba</a> <a href="#info" class="block py-2 text-sm text-gray-300 hover:text-emerald-400">Info Umum</a>
+    </div>
+   </nav><!-- Hero -->
+   <header id="beranda" class="hero-pattern relative pt-28 pb-20 px-4">
+    <div class="absolute top-20 left-10 ornament-islamic opacity-30"></div>
+    <div class="absolute bottom-10 right-16 ornament-islamic opacity-20" style="width:40px;height:40px;"></div>
+    <div class="max-w-4xl mx-auto text-center">
+     <div class="fade-up fade-up-1 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-emerald-800 bg-emerald-950/50 text-emerald-400 text-xs font-medium mb-6">
+      <i data-lucide="award" style="width:14px;height:14px;"></i> <span>Petunjuk Teknis Resmi</span>
+     </div>
+     <h1 class="fade-up fade-up-2 font-display font-black text-4xl sm:text-5xl md:text-6xl leading-tight mb-4"><span class="text-shimmer" id="hero-title">Festival PAI</span> <br><span class="text-white" id="hero-year">Tahun 2026</span></h1>
+     <p class="fade-up fade-up-3 text-gray-400 text-base sm:text-lg max-w-2xl mx-auto mb-3" id="hero-org">KKGPAI Kecamatan Sukodono</p>
+     <p class="fade-up fade-up-3 text-gray-500 text-sm max-w-xl mx-auto mb-8">Tata tertib dan petunjuk teknis untuk seluruh cabang lomba Festival Pendidikan Agama Islam tingkat Sekolah Dasar</p>
+     <div class="fade-up fade-up-4 flex flex-wrap justify-center gap-3">
+      <a href="#lomba" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors"> <i data-lucide="book-open" style="width:16px;height:16px;"></i> Lihat Juknis Lomba </a> <a href="#info" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-gray-700 hover:border-emerald-600 text-gray-300 hover:text-emerald-400 font-medium text-sm transition-colors"> <i data-lucide="info" style="width:16px;height:16px;"></i> Info Umum </a>
+     </div>
+    </div><!-- Stats -->
+    <div class="max-w-3xl mx-auto mt-16 grid grid-cols-2 sm:grid-cols-4 gap-4">
+     <div class="text-center p-4 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+      <div class="text-2xl font-display font-bold text-emerald-400">
+       4
+      </div>
+      <div class="text-xs text-gray-500 mt-1">
+       Cabang Lomba
+      </div>
+     </div>
+     <div class="text-center p-4 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+      <div class="text-2xl font-display font-bold text-yellow-400">
+       SD
+      </div>
+      <div class="text-xs text-gray-500 mt-1">
+       Kelas I - V
+      </div>
+     </div>
+     <div class="text-center p-4 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+      <div class="text-2xl font-display font-bold text-emerald-400">
+       Pa &amp; Pi
+      </div>
+      <div class="text-xs text-gray-500 mt-1">
+       Kategori Peserta
+      </div>
+     </div>
+     <div class="text-center p-4 rounded-xl bg-white/[0.03] border border-white/[0.06]">
+      <div class="text-2xl font-display font-bold text-yellow-400">
+       2026
+      </div>
+      <div class="text-xs text-gray-500 mt-1">
+       Tahun Pelaksanaan
+      </div>
+     </div>
+    </div>
+   </header><!-- Lomba Section -->
+   <section id="lomba" class="geometric-accent py-20 px-4">
+    <div class="max-w-5xl mx-auto">
+     <div class="text-center mb-12">
+      <div class="inline-flex items-center gap-2 text-emerald-500 text-xs font-semibold tracking-widest uppercase mb-3">
+       <span class="w-8 h-px bg-emerald-600"></span> Tata Tertib <span class="w-8 h-px bg-emerald-600"></span>
+      </div>
+      <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">Cabang Lomba</h2>
+     </div><!-- Tab Navigation -->
+     <div class="flex flex-wrap justify-center gap-2 mb-10" id="tab-nav">
+      <button class="tab-btn active px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-gray-800 text-gray-400" data-tab="tartil" onclick="switchTab('tartil')"> 🕌 Tartil Al-Qur'an </button> <button class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-gray-800 text-gray-400" data-tab="pildacil" onclick="switchTab('pildacil')"> 🎤 Pildacil </button> <button class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-gray-800 text-gray-400" data-tab="mtq" onclick="switchTab('mtq')"> 📖 MTQ </button> <button class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-gray-800 text-gray-400" data-tab="adzan" onclick="switchTab('adzan')"> 🕋 Adzan </button> <button class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-gray-800 text-gray-400" data-tab="kaligrafi" onclick="switchTab('kaligrafi')"> ✏️ Kaligrafi </button> <button class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-gray-800 text-gray-400" data-tab="tahfidh" onclick="switchTab('tahfidh')"> 💎 Tahfidhil Qur'an </button> <button class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-gray-800 text-gray-400" data-tab="banjari" onclick="switchTab('banjari')"> 🎵 Al Banjari </button> <button class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-gray-800 text-gray-400" data-tab="lcc" onclick="switchTab('lcc')"> 🧠 Cerdas Cermat </button>
+     </div><!-- Tab Content -->
+     <div id="tab-content">
+      <!-- TARTIL -->
+      <div id="tab-tartil" class="tab-panel">
+       <div class="lomba-card card-shine rounded-2xl bg-gradient-to-br from-gray-900 to-gray-950 border border-emerald-900/40 p-6 sm:p-8">
+        <div class="flex items-center gap-3 mb-6">
+         <div class="w-12 h-12 rounded-xl bg-emerald-900/50 flex items-center justify-center text-2xl">
+          🕌
+         </div>
+         <div>
+          <h3 class="font-display font-bold text-xl text-white">Tartil Al-Qur'an</h3>
+          <p class="text-emerald-500 text-xs font-medium">Lomba Membaca Al-Qur'an dengan Tartil</p>
+         </div>
+        </div>
+        <div class="space-y-3 text-sm text-gray-300 leading-relaxed">
+         <div class="flex gap-3"><span class="text-emerald-500 font-bold min-w-[24px]">1.</span><span>Daftar ulang pada waktu dan tempat yang disediakan panitia.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-emerald-500 font-bold min-w-[24px]">2.</span><span>Peserta adalah siswa kelas I s/d V Sekolah Dasar.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-emerald-500 font-bold min-w-[24px]">3.</span><span>Berbusana Muslim.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-emerald-500 font-bold min-w-[24px]">4.</span><span>Peserta wajib menyerahkan foto copy Raport.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-emerald-500 font-bold min-w-[24px]">5.</span><span>Setiap kecamatan hanya berhak mengikutsertakan peserta <strong class="text-yellow-400">(1 Pa &amp; 1 Pi)</strong>.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-emerald-500 font-bold min-w-[24px]">6.</span><span>Bila peserta dipanggil 3 kali tidak ada, dinyatakan <strong class="text-red-400">gugur</strong>.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-emerald-500 font-bold min-w-[24px]">7.</span><span>Surat yang dibaca adalah Al-Qur'an surat <strong class="text-white">Al-Baqarah</strong> &amp; <strong class="text-white">Al-Imran</strong>.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-emerald-500 font-bold min-w-[24px]">8.</span><span>Ayat yang dibaca ditentukan oleh panitia/juri.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-emerald-500 font-bold min-w-[24px]">9.</span><span>Al-Qur'an disediakan panitia.</span>
+         </div><!-- Kriteria -->
+         <div class="flex gap-3 items-start">
+          <span class="text-emerald-500 font-bold min-w-[24px]">10.</span>
+          <div>
+           <span>Kriteria Penilaian:</span>
+           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
+            <div class="px-3 py-2 rounded-lg bg-emerald-950/60 border border-emerald-800/30 text-center">
+             <div class="text-emerald-400 font-semibold text-xs">
+              Adab
+             </div>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-emerald-950/60 border border-emerald-800/30 text-center">
+             <div class="text-emerald-400 font-semibold text-xs">
+              Makhorijul Huruf
+             </div>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-emerald-950/60 border border-emerald-800/30 text-center">
+             <div class="text-emerald-400 font-semibold text-xs">
+              Tajwid
+             </div>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-emerald-950/60 border border-emerald-800/30 text-center">
+             <div class="text-emerald-400 font-semibold text-xs">
+              Fashokha/Tartil
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+         <div class="flex gap-3"><span class="text-emerald-500 font-bold min-w-[24px]">11.</span><span class="italic text-gray-400">Keputusan dewan juri tidak dapat diganggu gugat.</span>
+         </div>
+        </div>
+       </div>
+      </div><!-- PILDACIL -->
+      <div id="tab-pildacil" class="tab-panel hidden">
+       <div class="lomba-card card-shine rounded-2xl bg-gradient-to-br from-gray-900 to-gray-950 border border-yellow-900/40 p-6 sm:p-8">
+        <div class="flex items-center gap-3 mb-6">
+         <div class="w-12 h-12 rounded-xl bg-yellow-900/50 flex items-center justify-center text-2xl">
+          🎤
+         </div>
+         <div>
+          <h3 class="font-display font-bold text-xl text-white">Pildacil</h3>
+          <p class="text-yellow-500 text-xs font-medium">Pidato Dakwah Cilik</p>
+         </div>
+        </div>
+        <div class="space-y-3 text-sm text-gray-300 leading-relaxed">
+         <div class="flex gap-3"><span class="text-yellow-500 font-bold min-w-[24px]">1.</span><span>Daftar ulang pada waktu dan tempat yang disediakan panitia.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-yellow-500 font-bold min-w-[24px]">2.</span><span>Peserta adalah siswa SD kelas I s/d V Sekolah Dasar.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-yellow-500 font-bold min-w-[24px]">3.</span><span>Berbusana Muslim.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-yellow-500 font-bold min-w-[24px]">4.</span><span>Peserta wajib menyerahkan foto copy Raport.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-yellow-500 font-bold min-w-[24px]">5.</span><span>Setiap kecamatan hanya berhak mengikutsertakan peserta <strong class="text-yellow-400">(1 Pa &amp; 1 Pi)</strong>.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-yellow-500 font-bold min-w-[24px]">6.</span><span>Bila peserta dipanggil 3 kali tidak ada, dinyatakan <strong class="text-red-400">gugur</strong>.</span>
+         </div>
+         <div class="flex gap-3 items-start">
+          <span class="text-yellow-500 font-bold min-w-[24px]">7.</span>
+          <div>
+           <span>Materi Pildacil:</span>
+           <div class="flex flex-wrap gap-2 mt-3">
+            <span class="px-3 py-1.5 rounded-lg bg-yellow-950/60 border border-yellow-800/30 text-yellow-400 font-semibold text-xs">Birrul Walidain</span> <span class="px-3 py-1.5 rounded-lg bg-yellow-950/60 border border-yellow-800/30 text-yellow-400 font-semibold text-xs">Keutamaan Menuntut Ilmu</span> <span class="px-3 py-1.5 rounded-lg bg-yellow-950/60 border border-yellow-800/30 text-yellow-400 font-semibold text-xs">Cinta Tanah Air</span>
+           </div>
+          </div>
+         </div>
+         <div class="flex gap-3 items-start">
+          <span class="text-yellow-500 font-bold min-w-[24px]">8.</span>
+          <div>
+           <span>Kriteria Penilaian:</span>
+           <div class="grid grid-cols-3 gap-2 mt-3">
+            <div class="px-3 py-2 rounded-lg bg-yellow-950/60 border border-yellow-800/30 text-center">
+             <div class="text-yellow-400 font-semibold text-xs">
+              Penguasaan Materi
+             </div>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-yellow-950/60 border border-yellow-800/30 text-center">
+             <div class="text-yellow-400 font-semibold text-xs">
+              Penguasaan Bahasa
+             </div>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-yellow-950/60 border border-yellow-800/30 text-center">
+             <div class="text-yellow-400 font-semibold text-xs">
+              Ketepatan Waktu
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+         <div class="flex gap-3"><span class="text-yellow-500 font-bold min-w-[24px]">9.</span><span>Waktu yang disediakan maksimal <strong class="text-white">7 menit</strong>.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-yellow-500 font-bold min-w-[24px]">10.</span><span class="text-red-400 font-medium">Tidak boleh membawa teks.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-yellow-500 font-bold min-w-[24px]">11.</span><span class="italic text-gray-400">Keputusan dewan juri tidak dapat diganggu gugat.</span>
+         </div>
+        </div>
+       </div>
+      </div><!-- MTQ -->
+      <div id="tab-mtq" class="tab-panel hidden">
+       <div class="lomba-card card-shine rounded-2xl bg-gradient-to-br from-gray-900 to-gray-950 border border-sky-900/40 p-6 sm:p-8">
+        <div class="flex items-center gap-3 mb-6">
+         <div class="w-12 h-12 rounded-xl bg-sky-900/50 flex items-center justify-center text-2xl">
+          📖
+         </div>
+         <div>
+          <h3 class="font-display font-bold text-xl text-white">MTQ</h3>
+          <p class="text-sky-500 text-xs font-medium">Musabaqah Tilawatil Qur'an</p>
+         </div>
+        </div>
+        <div class="space-y-3 text-sm text-gray-300 leading-relaxed">
+         <div class="flex gap-3"><span class="text-sky-500 font-bold min-w-[24px]">1.</span><span>Daftar ulang pada waktu dan tempat yang disediakan panitia.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-sky-500 font-bold min-w-[24px]">2.</span><span>Peserta adalah siswa SD kelas I s/d V Sekolah Dasar.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-sky-500 font-bold min-w-[24px]">3.</span><span>Berbusana Muslim.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-sky-500 font-bold min-w-[24px]">4.</span><span>Peserta wajib menyerahkan foto copy Raport.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-sky-500 font-bold min-w-[24px]">5.</span><span>Setiap kecamatan hanya berhak mengikutsertakan peserta <strong class="text-yellow-400">(1 Pa &amp; 1 Pi)</strong>.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-sky-500 font-bold min-w-[24px]">6.</span><span>Bila peserta dipanggil 3 kali tidak ada, dinyatakan <strong class="text-red-400">gugur</strong>.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-sky-500 font-bold min-w-[24px]">7.</span><span>Waktu yang disediakan <strong class="text-white">5 menit</strong>. Bila 7 menit belum berhenti, panitia berhak menghentikan.</span>
+         </div>
+         <div class="flex gap-3 items-start">
+          <span class="text-sky-500 font-bold min-w-[24px]">8.</span>
+          <div>
+           <span>Pilihan Ayat:</span>
+           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
+            <div class="px-3 py-2 rounded-lg bg-sky-950/60 border border-sky-800/30 text-sky-300 text-xs font-medium">
+             QS. Al-Baqarah : 21
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-sky-950/60 border border-sky-800/30 text-sky-300 text-xs font-medium">
+             QS. Al-Baqarah : 189
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-sky-950/60 border border-sky-800/30 text-sky-300 text-xs font-medium">
+             QS. Ali Imron : 31
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-sky-950/60 border border-sky-800/30 text-sky-300 text-xs font-medium">
+             QS. Ali Imron : 144
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-sky-950/60 border border-sky-800/30 text-sky-300 text-xs font-medium">
+             QS. Ali Imron : 189
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-sky-950/60 border border-sky-800/30 text-sky-300 text-xs font-medium">
+             QS. Al-Isra' : 23
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-sky-950/60 border border-sky-800/30 text-sky-300 text-xs font-medium">
+             QS. Luqman : 12
+            </div>
+           </div>
+          </div>
+         </div>
+         <div class="flex gap-3 items-start">
+          <span class="text-sky-500 font-bold min-w-[24px]">9.</span>
+          <div>
+           <span>Kriteria Penilaian:</span>
+           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
+            <div class="px-3 py-2 rounded-lg bg-sky-950/60 border border-sky-800/30 text-center">
+             <div class="text-sky-400 font-semibold text-xs">
+              Makhorijul Huruf
+             </div>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-sky-950/60 border border-sky-800/30 text-center">
+             <div class="text-sky-400 font-semibold text-xs">
+              Tajwid
+             </div>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-sky-950/60 border border-sky-800/30 text-center">
+             <div class="text-sky-400 font-semibold text-xs">
+              Taghonni (Lagu)
+             </div>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-sky-950/60 border border-sky-800/30 text-center">
+             <div class="text-sky-400 font-semibold text-xs">
+              Adab
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+         <div class="flex gap-3"><span class="text-sky-500 font-bold min-w-[24px]">10.</span><span class="italic text-gray-400">Keputusan dewan juri tidak dapat diganggu gugat.</span>
+         </div>
+        </div>
+       </div>
+      </div><!-- ADZAN -->
+      <div id="tab-adzan" class="tab-panel hidden">
+       <div class="lomba-card card-shine rounded-2xl bg-gradient-to-br from-gray-900 to-gray-950 border border-purple-900/40 p-6 sm:p-8">
+        <div class="flex items-center gap-3 mb-6">
+         <div class="w-12 h-12 rounded-xl bg-purple-900/50 flex items-center justify-center text-2xl">
+          🕋
+         </div>
+         <div>
+          <h3 class="font-display font-bold text-xl text-white">Lomba Adzan</h3>
+          <p class="text-purple-400 text-xs font-medium">Lomba Adzan untuk Peserta Putra</p>
+         </div>
+        </div>
+        <div class="space-y-3 text-sm text-gray-300 leading-relaxed">
+         <div class="flex gap-3"><span class="text-purple-400 font-bold min-w-[24px]">1.</span><span>Daftar ulang pada waktu dan tempat yang disediakan panitia.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-purple-400 font-bold min-w-[24px]">2.</span><span>Peserta adalah siswa SD kelas I s/d V Sekolah Dasar.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-purple-400 font-bold min-w-[24px]">3.</span><span>Berbusana Muslim.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-purple-400 font-bold min-w-[24px]">4.</span><span>Peserta wajib menyerahkan foto copy Raport.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-purple-400 font-bold min-w-[24px]">5.</span><span>Setiap kecamatan hanya berhak mengikutsertakan <strong class="text-yellow-400">1 (satu) peserta (Pa)</strong>.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-purple-400 font-bold min-w-[24px]">6.</span><span>Bila peserta dipanggil 3 kali tidak ada, dinyatakan <strong class="text-red-400">gugur</strong>.</span>
+         </div>
+         <div class="flex gap-3 items-start">
+          <span class="text-purple-400 font-bold min-w-[24px]">7.</span>
+          <div>
+           <span>Kriteria Penilaian:</span>
+           <div class="grid grid-cols-3 gap-2 mt-3">
+            <div class="px-3 py-2 rounded-lg bg-purple-950/60 border border-purple-800/30 text-center">
+             <div class="text-purple-300 font-semibold text-xs">
+              Makhorijul Huruf &amp; Tajwid
+             </div>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-purple-950/60 border border-purple-800/30 text-center">
+             <div class="text-purple-300 font-semibold text-xs">
+              Keindahan Suara
+             </div>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-purple-950/60 border border-purple-800/30 text-center">
+             <div class="text-purple-300 font-semibold text-xs">
+              Adab
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+         <div class="flex gap-3"><span class="text-purple-400 font-bold min-w-[24px]">8.</span><span class="italic text-gray-400">Keputusan dewan juri tidak dapat diganggu gugat.</span>
+         </div>
+        </div>
+       </div>
+      </div><!-- KALIGRAFI -->
+      <div id="tab-kaligrafi" class="tab-panel hidden">
+       <div class="lomba-card card-shine rounded-2xl bg-gradient-to-br from-gray-900 to-gray-950 border border-orange-900/40 p-6 sm:p-8">
+        <div class="flex items-center gap-3 mb-6">
+         <div class="w-12 h-12 rounded-xl bg-orange-900/50 flex items-center justify-center text-2xl">
+          ✏️
+         </div>
+         <div>
+          <h3 class="font-display font-bold text-xl text-white">Lomba Kaligrafi</h3>
+          <p class="text-orange-400 text-xs font-medium">Seni Menulis Indah Al-Qur'an</p>
+         </div>
+        </div>
+        <div class="space-y-3 text-sm text-gray-300 leading-relaxed">
+         <div class="flex gap-3"><span class="text-orange-400 font-bold min-w-[24px]">1.</span><span>Daftar ulang pada waktu dan tempat yang disediakan panitia.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-orange-400 font-bold min-w-[24px]">2.</span><span>Peserta adalah siswa SD kelas I s/d V Sekolah Dasar.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-orange-400 font-bold min-w-[24px]">3.</span><span>Berbusana Muslim.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-orange-400 font-bold min-w-[24px]">4.</span><span>Peserta wajib menyerahkan foto copy Raport.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-orange-400 font-bold min-w-[24px]">5.</span><span>Setiap kecamatan hanya berhak mengikutsertakan peserta <strong class="text-yellow-400">(1 Pa &amp; 1 Pi)</strong>.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-orange-400 font-bold min-w-[24px]">6.</span><span>Alat tulis membawa sendiri: Pensil warna / Krayon <strong class="text-red-400">(tidak boleh Cat Air)</strong>.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-orange-400 font-bold min-w-[24px]">7.</span><span>Kertas gambar <strong class="text-white">(A3)</strong> disediakan panitia.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-orange-400 font-bold min-w-[24px]">8.</span><span>Disediakan waktu <strong class="text-white">2 jam</strong>.</span>
+         </div>
+         <div class="flex gap-3 items-start">
+          <span class="text-orange-400 font-bold min-w-[24px]">9.</span>
+          <div>
+           <span>Materi kaligrafi: <strong class="text-white">Takbir, Tahmid, dan Tasbih</strong> (Pemilihan ditentukan sesuai undian pada saat lomba).</span>
+          </div>
+         </div>
+         <div class="flex gap-3 items-start">
+          <span class="text-orange-400 font-bold min-w-[24px]">10.</span>
+          <div>
+           <span>Kriteria Penilaian:</span>
+           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
+            <div class="px-3 py-2 rounded-lg bg-orange-950/60 border border-orange-800/30 text-center">
+             <div class="text-orange-300 font-semibold text-xs">
+              Kebenaran Tulisan
+             </div>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-orange-950/60 border border-orange-800/30 text-center">
+             <div class="text-orange-300 font-semibold text-xs">
+              Keindahan Tulisan
+             </div>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-orange-950/60 border border-orange-800/30 text-center">
+             <div class="text-orange-300 font-semibold text-xs">
+              Kerapihan
+             </div>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-orange-950/60 border border-orange-800/30 text-center">
+             <div class="text-orange-300 font-semibold text-xs">
+              Kebersihan
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+         <div class="flex gap-3"><span class="text-orange-400 font-bold min-w-[24px]">11.</span><span class="text-red-400 font-medium">Tidak boleh membawa contoh dari rumah.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-orange-400 font-bold min-w-[24px]">12.</span><span class="italic text-gray-400">Keputusan dewan juri tidak dapat diganggu gugat.</span>
+         </div>
+        </div>
+       </div>
+      </div><!-- TAHFIDH -->
+      <div id="tab-tahfidh" class="tab-panel hidden">
+       <div class="lomba-card card-shine rounded-2xl bg-gradient-to-br from-gray-900 to-gray-950 border border-rose-900/40 p-6 sm:p-8">
+        <div class="flex items-center gap-3 mb-6">
+         <div class="w-12 h-12 rounded-xl bg-rose-900/50 flex items-center justify-center text-2xl">
+          💎
+         </div>
+         <div>
+          <h3 class="font-display font-bold text-xl text-white">Tahfidhil Qur'an</h3>
+          <p class="text-rose-400 text-xs font-medium">Lomba Hafalan Al-Qur'an</p>
+         </div>
+        </div>
+        <div class="space-y-3 text-sm text-gray-300 leading-relaxed">
+         <div class="flex gap-3"><span class="text-rose-400 font-bold min-w-[24px]">1.</span><span>Daftar ulang pada waktu dan tempat yang disediakan panitia.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-rose-400 font-bold min-w-[24px]">2.</span><span>Peserta adalah siswa SD kelas I s/d V Sekolah Dasar.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-rose-400 font-bold min-w-[24px]">3.</span><span>Berbusana Muslim.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-rose-400 font-bold min-w-[24px]">4.</span><span>Peserta wajib menyerahkan foto copy Raport.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-rose-400 font-bold min-w-[24px]">5.</span><span>Setiap kecamatan hanya berhak mengikutsertakan peserta <strong class="text-yellow-400">(1 Pa &amp; 1 Pi)</strong>.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-rose-400 font-bold min-w-[24px]">6.</span><span>Bila peserta dipanggil 3 kali tidak ada, dinyatakan <strong class="text-red-400">gugur</strong>.</span>
+         </div>
+         <div class="flex gap-3 items-start">
+          <span class="text-rose-400 font-bold min-w-[24px]">7.</span>
+          <div>
+           <span>Bahan yang dilombakan: <strong class="text-white">Juz Amma (Surat An-Naas – Al-Ghasiyah)</strong></span>
+          </div>
+         </div>
+         <div class="flex gap-3 items-start">
+          <span class="text-rose-400 font-bold min-w-[24px]">8.</span>
+          <div>
+           <span>Kriteria Penilaian:</span>
+           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
+            <div class="px-3 py-2 rounded-lg bg-rose-950/60 border border-rose-800/30 text-center">
+             <div class="text-rose-300 font-semibold text-xs">
+              Adab
+             </div>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-rose-950/60 border border-rose-800/30 text-center">
+             <div class="text-rose-300 font-semibold text-xs">
+              Kelancaran
+             </div>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-rose-950/60 border border-rose-800/30 text-center">
+             <div class="text-rose-300 font-semibold text-xs">
+              Tajwid
+             </div>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-rose-950/60 border border-rose-800/30 text-center">
+             <div class="text-rose-300 font-semibold text-xs">
+              Makhorijul Huruf
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+         <div class="flex gap-3"><span class="text-rose-400 font-bold min-w-[24px]">9.</span><span class="italic text-gray-400">Keputusan dewan juri tidak dapat diganggu gugat.</span>
+         </div>
+        </div>
+       </div>
+      </div><!-- BANJARI -->
+      <div id="tab-banjari" class="tab-panel hidden">
+       <div class="lomba-card card-shine rounded-2xl bg-gradient-to-br from-gray-900 to-gray-950 border border-pink-900/40 p-6 sm:p-8">
+        <div class="flex items-center gap-3 mb-6">
+         <div class="w-12 h-12 rounded-xl bg-pink-900/50 flex items-center justify-center text-2xl">
+          🎵
+         </div>
+         <div>
+          <h3 class="font-display font-bold text-xl text-white">Lomba Al Banjari</h3>
+          <p class="text-pink-400 text-xs font-medium">Seni Musik Tradisional Islam</p>
+         </div>
+        </div>
+        <div class="space-y-3 text-sm text-gray-300 leading-relaxed">
+         <div class="flex gap-3"><span class="text-pink-400 font-bold min-w-[24px]">1.</span><span>Peserta adalah siswa kelas I s/d V.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-pink-400 font-bold min-w-[24px]">2.</span><span>Setiap kecamatan wajib mengeluarkan satu regu maksimal terdiri dari <strong class="text-white">10 anak (Pa/Pi/campuran)</strong>.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-pink-400 font-bold min-w-[24px]">3.</span><span>Peserta berbusana Muslim.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-pink-400 font-bold min-w-[24px]">4.</span><span>Peserta wajib menyerahkan foto copy Raport.</span>
+         </div>
+         <div class="flex gap-3 items-start">
+          <span class="text-pink-400 font-bold min-w-[24px]">5.</span>
+          <div>
+           <span>Membawakan <strong class="text-white">2 Lagu</strong>:</span>
+           <div class="space-y-2 mt-2 pl-3 border-l-2 border-pink-600">
+            <div>
+             • <strong class="text-yellow-400">1 Lagu Wajib:</strong> Alhijrotu
+            </div>
+            <div>
+             • <strong class="text-yellow-400">1 Lagu Bebas:</strong> Bukan Syi'ir Jawa
+            </div>
+           </div>
+          </div>
+         </div>
+         <div class="flex gap-3"><span class="text-pink-400 font-bold min-w-[24px]">6.</span><span>Durasi maksimal <strong class="text-white">10 menit</strong>.</span>
+         </div>
+         <div class="flex gap-3 items-start">
+          <span class="text-pink-400 font-bold min-w-[24px]">7.</span>
+          <div>
+           <span>Kriteria Penilaian:</span>
+           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3">
+            <div class="px-3 py-2 rounded-lg bg-pink-950/60 border border-pink-800/30 text-center">
+             <div class="text-pink-300 font-semibold text-xs">
+              Keindahan Vokal
+             </div>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-pink-950/60 border border-pink-800/30 text-center">
+             <div class="text-pink-300 font-semibold text-xs">
+              Musik
+             </div>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-pink-950/60 border border-pink-800/30 text-center">
+             <div class="text-pink-300 font-semibold text-xs">
+              Adab
+             </div>
+            </div>
+            <div class="px-3 py-2 rounded-lg bg-pink-950/60 border border-pink-800/30 text-center">
+             <div class="text-pink-300 font-semibold text-xs">
+              Kekompakan
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+         <div class="flex gap-3 items-start">
+          <span class="text-pink-400 font-bold min-w-[24px]">8.</span>
+          <div>
+           <span>Menggunakan <strong class="text-white">alat musik banjari murni</strong> yang terdiri dari:</span>
+           <div class="space-y-1 mt-2 pl-3 border-l-2 border-pink-600 text-xs">
+            <div>
+             • 4 Terbang
+            </div>
+            <div>
+             • 1 Bass
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- CERDAS CERMAT -->
+      <div id="tab-lcc" class="tab-panel hidden">
+       <div class="lomba-card card-shine rounded-2xl bg-gradient-to-br from-gray-900 to-gray-950 border border-teal-900/40 p-6 sm:p-8">
+        <div class="flex items-center gap-3 mb-6">
+         <div class="w-12 h-12 rounded-xl bg-teal-900/50 flex items-center justify-center text-2xl">
+          🧠
+         </div>
+         <div>
+          <h3 class="font-display font-bold text-xl text-white">Cerdas Cermat PAI</h3>
+          <p class="text-teal-400 text-xs font-medium">Lomba Kuis Pengetahuan Agama Islam</p>
+         </div>
+        </div>
+        <div class="space-y-3 text-sm text-gray-300 leading-relaxed">
+         <div class="flex gap-3"><span class="text-teal-400 font-bold min-w-[24px]">1.</span><span>Peserta adalah siswa kelas I s/d Kelas V SD.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-teal-400 font-bold min-w-[24px]">2.</span><span>Setiap regu terdiri dari <strong class="text-white">3 orang (Pa/Pi/campuran)</strong>.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-teal-400 font-bold min-w-[24px]">3.</span><span>Peserta wajib berbusana Muslim.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-teal-400 font-bold min-w-[24px]">4.</span><span>Peserta wajib mengisi daftar hadir.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-teal-400 font-bold min-w-[24px]">5.</span><span>Peserta wajib menyerahkan foto copy Raport.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-teal-400 font-bold min-w-[24px]">6.</span><span>Peserta datang <strong class="text-white">15 menit sebelum LCC dimulai</strong>.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-teal-400 font-bold min-w-[24px]">7.</span><span>Peserta hadir setelah LCC dimulai, dianggap <strong class="text-red-400">gugur</strong>.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-teal-400 font-bold min-w-[24px]">8.</span><span>Setiap penampilan LCC diambil satu regu pemenang untuk mengikuti babak berikutnya.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-teal-400 font-bold min-w-[24px]">9.</span><span>Materi yang diujikan: <strong class="text-white">Pelajaran SD kelas 1-5</strong>.</span>
+         </div>
+         <div class="flex gap-3 items-start">
+          <span class="text-teal-400 font-bold min-w-[24px]">10.</span>
+          <div>
+           <span>Setiap penampilan terdiri dari <strong class="text-white">3 segmen</strong>:</span>
+           <div class="space-y-1 mt-2 pl-3 border-l-2 border-teal-600">
+            <div class="text-teal-300">
+             <strong>a.</strong> Segmen Perorangan
+            </div>
+            <div class="text-teal-300">
+             <strong>b.</strong> Segmen Beregu
+            </div>
+            <div class="text-teal-300">
+             <strong>c.</strong> Segmen Adu Cepat
+            </div>
+           </div>
+          </div>
+         </div>
+         <div class="flex gap-3"><span class="text-teal-400 font-bold min-w-[24px]">11.</span><span>Pemenang LCC diambil <strong class="text-white">Juara: I, II, III dan Harapan I</strong>.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-teal-400 font-bold min-w-[24px]">12.</span><span class="italic text-gray-400">Keputusan dewan juri tidak bisa diganggu gugat.</span>
+         </div>
+         <div class="flex gap-3"><span class="text-teal-400 font-bold min-w-[24px]">13.</span><span class="text-gray-400">Hal-hal yang belum diatur dalam peraturan ini akan diatur kemudian.</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Info Umum -->
+   <section id="info" class="py-20 px-4">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-center mb-12">
+      <div class="inline-flex items-center gap-2 text-emerald-500 text-xs font-semibold tracking-widest uppercase mb-3">
+       <span class="w-8 h-px bg-emerald-600"></span> Informasi <span class="w-8 h-px bg-emerald-600"></span>
+      </div>
+      <h2 class="font-display font-bold text-3xl text-white">Ketentuan Umum</h2>
+     </div>
+     <div class="grid sm:grid-cols-2 gap-4">
+      <div class="rounded-xl bg-white/[0.03] border border-white/[0.06] p-5">
+       <div class="flex items-center gap-3 mb-3">
+        <div class="w-8 h-8 rounded-lg bg-emerald-900/50 flex items-center justify-center"><i data-lucide="user-check" style="width:16px;height:16px;" class="text-emerald-400"></i>
+        </div>
+        <h3 class="font-display font-semibold text-white text-sm">Peserta</h3>
+       </div>
+       <p class="text-gray-400 text-xs leading-relaxed">Siswa SD kelas I s/d V. Setiap kecamatan mengirimkan 1 putra &amp; 1 putri per cabang lomba (Adzan: 1 putra, Al Banjari: 1 regu maksimal 10 anak, Cerdas Cermat: 1 regu 3 orang).</p>
+      </div>
+      <div class="rounded-xl bg-white/[0.03] border border-white/[0.06] p-5">
+       <div class="flex items-center gap-3 mb-3">
+        <div class="w-8 h-8 rounded-lg bg-yellow-900/50 flex items-center justify-center"><i data-lucide="file-text" style="width:16px;height:16px;" class="text-yellow-400"></i>
+        </div>
+        <h3 class="font-display font-semibold text-white text-sm">Persyaratan</h3>
+       </div>
+       <p class="text-gray-400 text-xs leading-relaxed">Berbusana Muslim, menyerahkan foto copy Raport, dan melakukan daftar ulang pada waktu yang ditentukan panitia.</p>
+      </div>
+      <div class="rounded-xl bg-white/[0.03] border border-white/[0.06] p-5">
+       <div class="flex items-center gap-3 mb-3">
+        <div class="w-8 h-8 rounded-lg bg-red-900/50 flex items-center justify-center"><i data-lucide="alert-triangle" style="width:16px;height:16px;" class="text-red-400"></i>
+        </div>
+        <h3 class="font-display font-semibold text-white text-sm">Sanksi</h3>
+       </div>
+       <p class="text-gray-400 text-xs leading-relaxed">Peserta yang dipanggil 3 kali tidak hadir dinyatakan gugur. Keputusan dewan juri bersifat mutlak dan tidak dapat diganggu gugat.</p>
+      </div>
+      <div class="rounded-xl bg-white/[0.03] border border-white/[0.06] p-5">
+       <div class="flex items-center gap-3 mb-3">
+        <div class="w-8 h-8 rounded-lg bg-sky-900/50 flex items-center justify-center"><i data-lucide="clock" style="width:16px;height:16px;" class="text-sky-400"></i>
+        </div>
+        <h3 class="font-display font-semibold text-white text-sm">Durasi</h3>
+       </div>
+       <p class="text-gray-400 text-xs leading-relaxed">MTQ: 5 menit (maks 7 menit). Pildacil: 7 menit. Kaligrafi: 2 jam. Al Banjari: 10 menit. Peserta Pildacil tidak boleh membawa teks.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="border-t border-white/[0.06] py-10 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+     <div class="w-10 h-10 rounded-xl bg-emerald-900/50 flex items-center justify-center mx-auto mb-3">
+      <span class="text-emerald-400 font-display font-bold text-sm">PAI</span>
+     </div>
+     <p id="footer-org" class="text-gray-400 text-sm font-medium">KKGPAI Kecamatan Sukodono</p>
+     <p class="text-gray-600 text-xs mt-2">Petunjuk Teknis Festival PAI Tahun 2026</p>
+     <p class="text-gray-700 text-xs mt-4">© 2026 — Semua hak dilindungi</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Tab switching
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      document.querySelector(`[data-tab="${tabId}"]`).classList.add('active');
+    }
+
+    // Mobile menu
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('#mobile-menu a').forEach(a => {
+      a.addEventListener('click', () => document.getElementById('mobile-menu').classList.add('hidden'));
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Init Lucide
+    lucide.createIcons();
+
+    // Element SDK
+    const defaultConfig = {
+      site_title: 'Festival PAI',
+      organizer_name: 'KKGPAI Kecamatan Sukodono',
+      event_year: '2026',
+      background_color: '#060e0a',
+      surface_color: '#111827',
+      text_color: '#e5e7eb',
+      primary_action_color: '#10b981',
+      secondary_action_color: '#eab308',
+      font_family: 'Playfair Display',
+      font_size: 16
+    };
+
+    function applyConfig(config) {
+      const c = { ...defaultConfig, ...config };
+      const font = c.font_family || defaultConfig.font_family;
+      const size = c.font_size || defaultConfig.font_size;
+
+      // Text content
+      const heroTitle = document.getElementById('hero-title');
+      if (heroTitle) heroTitle.textContent = c.site_title;
+      const heroYear = document.getElementById('hero-year');
+      if (heroYear) heroYear.textContent = 'Tahun ' + c.event_year;
+      const heroOrg = document.getElementById('hero-org');
+      if (heroOrg) heroOrg.textContent = c.organizer_name;
+      const navTitle = document.getElementById('nav-title');
+      if (navTitle) navTitle.textContent = c.site_title + ' ' + c.event_year;
+      const navOrg = document.getElementById('nav-org');
+      if (navOrg) navOrg.textContent = c.organizer_name;
+      const footerOrg = document.getElementById('footer-org');
+      if (footerOrg) footerOrg.textContent = c.organizer_name;
+
+      // Colors
+      document.body.style.backgroundColor = c.background_color;
+      document.body.style.color = c.text_color;
+
+      document.querySelectorAll('.lomba-card').forEach(el => {
+        el.style.backgroundColor = c.surface_color;
+      });
+      document.querySelectorAll('.tab-btn.active').forEach(el => {
+        el.style.backgroundColor = c.primary_action_color;
+      });
+
+      // Font
+      document.querySelectorAll('.font-display').forEach(el => {
+        el.style.fontFamily = `${font}, Georgia, serif`;
+      });
+
+      // Font size
+      document.querySelectorAll('.text-sm').forEach(el => {
+        el.style.fontSize = `${size * 0.875}px`;
+      });
+      document.querySelectorAll('h1').forEach(el => {
+        el.style.fontSize = `${size * 3}px`;
+      });
+      document.querySelectorAll('h2').forEach(el => {
+        el.style.fontSize = `${size * 2}px`;
+      });
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => applyConfig(config),
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+            { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+            { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+            { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+            { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['site_title', config.site_title || defaultConfig.site_title],
+          ['organizer_name', config.organizer_name || defaultConfig.organizer_name],
+          ['event_year', config.event_year || defaultConfig.event_year]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e8d9b3f82c0f8f4',t:'MTc3NTYxMjg3MS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

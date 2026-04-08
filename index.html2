@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berita Pesantren Ramadan 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&amp;family=Source+Sans+3:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-color: #fef9f0;
+      --surface-color: #fff5e6;
+      --text-color: #2d1f0f;
+      --primary-action: #d97706;
+      --secondary-action: #16a34a;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-body {
+      font-family: 'Source Sans 3', 'Segoe UI', sans-serif;
+    }
+
+    .ornament-line {
+      background: linear-gradient(90deg, transparent, var(--primary-action), transparent);
+      height: 2px;
+    }
+
+    .hero-pattern {
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(217, 119, 6, 0.04) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(22, 163, 74, 0.04) 0%, transparent 50%),
+        radial-gradient(circle at 50% 80%, rgba(217, 119, 6, 0.03) 0%, transparent 50%);
+    }
+
+    .quote-block {
+      position: relative;
+    }
+
+    .quote-block::before {
+      content: '\201C';
+      position: absolute;
+      top: -20px;
+      left: -5px;
+      font-size: 4rem;
+      color: var(--primary-action);
+      opacity: 0.2;
+      font-family: 'Playfair Display', serif;
+      line-height: 1;
+    }
+
+    .fade-in {
+      animation: fadeInUp 0.8s ease-out both;
+    }
+
+    .fade-in-delay-1 { animation-delay: 0.15s; }
+    .fade-in-delay-2 { animation-delay: 0.3s; }
+    .fade-in-delay-3 { animation-delay: 0.45s; }
+    .fade-in-delay-4 { animation-delay: 0.6s; }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .shimmer-text {
+      background: linear-gradient(90deg, var(--primary-action) 0%, #f59e0b 25%, var(--primary-action) 50%, #f59e0b 75%, var(--primary-action) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 6s linear infinite;
+    }
+
+    .mosque-icon {
+      filter: drop-shadow(0 0 8px rgba(217, 119, 6, 0.2));
+    }
+
+    .info-card {
+      backdrop-filter: blur(8px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(217, 119, 6, 0.15);
+    }
+
+    .paragraph-text {
+      text-align: justify;
+      text-indent: 2em;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--secondary-action), var(--primary-action));
+      z-index: 100;
+      transition: width 0.1s linear;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.3);
+    }
+
+    .attendee-badge {
+      transition: transform 0.2s ease;
+    }
+    .attendee-badge:hover {
+      transform: translateY(-2px);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-color);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary-action);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--secondary-action);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body" style="background-color: var(--bg-color); color: var(--text-color); margin: 0;">
+  <div id="app-wrapper" class="w-full h-full overflow-auto hero-pattern"><!-- Scroll Progress -->
+   <div id="scroll-progress" class="scroll-progress" style="width: 0%;"></div><!-- Header -->
+   <header class="w-full fade-in" style="border-bottom: 2px solid rgba(217,119,6,0.15); background: linear-gradient(180deg, rgba(255,245,230,0.8), var(--bg-color));">
+    <div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+     <div class="flex items-center gap-3">
+      <svg class="mosque-icon" width="36" height="36" viewbox="0 0 64 64" fill="none"><path d="M32 4C32 4 20 16 20 24V28H16V24C16 20 12 16 12 16V28H8V56H56V28H52V16C52 16 48 20 48 24V28H44V24C44 16 32 4 32 4Z" fill="var(--primary-action)" opacity="0.3" stroke="var(--primary-action)" stroke-width="1.5" /> <rect x="28" y="36" width="8" height="20" rx="4" fill="var(--primary-action)" opacity="0.5" /> <circle cx="32" cy="18" r="3" fill="var(--primary-action)" opacity="0.7" /> <path d="M8 56H56" stroke="var(--primary-action)" stroke-width="2" />
+      </svg>
+      <div><span class="text-xs tracking-widest uppercase font-semibold" style="color: var(--primary-action);">KKGPAI</span> <span class="text-xs block" style="color: var(--secondary-action);">Kec. Sukodono</span>
+      </div>
+     </div>
+     <div class="text-right"><span id="header-date" class="text-xs font-semibold" style="color: var(--text-color);">11 Februari 2026</span>
+     </div>
+    </div>
+   </header>
+   <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12"><!-- Category Tag -->
+    <div class="fade-in fade-in-delay-1 mb-6"><span class="inline-block text-xs tracking-widest uppercase font-semibold px-4 py-2 rounded-full" style="background: rgba(217,119,6,0.12); color: var(--primary-action); border: 1.5px solid rgba(217,119,6,0.3);"> 📰 Berita Pendidikan </span>
+    </div><!-- Title -->
+    <h1 id="article-title" class="font-display fade-in fade-in-delay-2 text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-6" style="color: var(--text-color);">KKGPAI Kecamatan Sukodono Sukses Gelar Pembukaan Pesantren Ramadan 2026</h1><!-- Ornament -->
+    <div class="ornament-line w-32 mb-6 fade-in fade-in-delay-3"></div><!-- Meta Info -->
+    <div class="fade-in fade-in-delay-3 flex flex-wrap items-center gap-4 mb-8 text-sm" style="color: var(--text-color);">
+     <div class="flex items-center gap-2 font-semibold">
+      <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="var(--primary-action)" stroke-width="2.5" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2" /> <line x1="16" y1="2" x2="16" y2="6" /> <line x1="8" y1="2" x2="8" y2="6" /> <line x1="3" y1="10" x2="21" y2="10" />
+      </svg><span id="meta-date">Rabu, 11 Februari 2026</span>
+     </div><span style="color: rgba(217,119,6,0.3);">•</span>
+     <div class="flex items-center gap-2 font-semibold">
+      <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="var(--secondary-action)" stroke-width="2.5" stroke-linecap="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" /> <circle cx="12" cy="10" r="3" />
+      </svg><span>Masjid Baiturrahman, Sukodono</span>
+     </div><span style="color: rgba(217,119,6,0.3);">•</span>
+     <div class="flex items-center gap-2 font-semibold">
+      <svg width="16" height="16" viewbox="0 0 24 24" fill="none" stroke="var(--primary-action)" stroke-width="2.5" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" /> <circle cx="12" cy="7" r="4" />
+      </svg><span id="meta-author">Redaksi KKGPAI</span>
+     </div>
+    </div><!-- Hero Illustration -->
+    <div class="fade-in fade-in-delay-4 rounded-2xl overflow-hidden mb-10 relative" style="background: linear-gradient(135deg, #fff8f0, #fffaf5); border: 2px solid rgba(217,119,6,0.2); box-shadow: 0 8px 32px rgba(217,119,6,0.08);">
+     <div class="py-12 sm:py-16 px-6 sm:px-10 text-center relative">
+      <div class="absolute inset-0 opacity-3" style="background-image: repeating-linear-gradient(45deg, var(--primary-action) 0, var(--primary-action) 1px, transparent 0, transparent 50%); background-size: 20px 20px;"></div>
+      <div class="relative z-10">
+       <div class="text-6xl sm:text-7xl mb-4 drop-shadow-lg">
+        <img src="romadhon2.jpeg"
+       </div>
+       <div class="shimmer-text font-display text-xl sm:text-2xl font-bold mb-3">
+        Pesantren Ramadan 2026
+       </div>
+       <p class="text-sm font-semibold" style="color: var(--secondary-action);">Masjid Baiturrahman — Desa Jogosatru, Kecamatan Sukodono</p>
+      </div>
+     </div>
+    </div><!-- Article Body -->
+    <article id="article-body" class="space-y-6">
+     <p class="paragraph-text text-base sm:text-lg leading-relaxed" style="color: var(--text-color); opacity: 0.95;">Kelompok Kerja Guru Pendidikan Agama Islam (KKGPAI) Kecamatan Sukodono kembali menunjukkan kiprahnya dalam meningkatkan kualitas pendidikan agama di tingkat sekolah dasar. Pada hari Rabu, 11 Februari 2026, KKGPAI bersama Kelompok Kerja Kepala Sekolah (KKKS) Kecamatan Sukodono sukses menggelar kegiatan pembukaan Pesantren Ramadan tahun 2026 yang berlangsung di Masjid Baiturrahman, Dusun Ketawang, Desa Jogosatru, Kecamatan Sukodono.</p>
+     <p class="paragraph-text text-base sm:text-lg leading-relaxed" style="color: var(--text-color); opacity: 0.95;">Kegiatan ini menjadi momentum penting dalam menyambut datangnya bulan suci Ramadan, sekaligus sebagai ajang pembinaan karakter dan spiritual bagi para peserta didik. Sejak pagi, suasana di sekitar masjid tampak ramai dan penuh semangat. Para guru PAI, kepala sekolah, serta siswa-siswi dari berbagai SDN dan SDI di Kecamatan Sukodono hadir dengan antusias, mengenakan busana muslim rapi dan membawa semangat untuk menimba ilmu agama.</p><!-- Info Cards -->
+     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 my-8">
+      <div class="info-card rounded-xl p-6 text-center" style="background: linear-gradient(135deg, rgba(217,119,6,0.08), rgba(217,119,6,0.04)); border: 1.5px solid rgba(217,119,6,0.2);">
+       <div class="text-4xl mb-3">
+        📖
+       </div>
+       <div class="font-display font-bold text-lg" style="color: var(--primary-action);">
+        Pembacaan Al-Qur'an
+       </div>
+       <p class="text-xs mt-2" style="color: var(--text-color); opacity: 0.7;">Pembukaan acara</p>
+      </div>
+      <div class="info-card rounded-xl p-6 text-center" style="background: linear-gradient(135deg, rgba(22,163,74,0.08), rgba(22,163,74,0.04)); border: 1.5px solid rgba(22,163,74,0.2);">
+       <div class="text-4xl mb-3">
+        🎤
+       </div>
+       <div class="font-display font-bold text-lg" style="color: var(--secondary-action);">
+        Pengajian Umum
+       </div>
+       <p class="text-xs mt-2" style="color: var(--text-color); opacity: 0.7;">Ceramah agama</p>
+      </div>
+      <div class="info-card rounded-xl p-6 text-center" style="background: linear-gradient(135deg, rgba(217,119,6,0.08), rgba(217,119,6,0.04)); border: 1.5px solid rgba(217,119,6,0.2);">
+       <div class="text-4xl mb-3">
+        🤲
+       </div>
+       <div class="font-display font-bold text-lg" style="color: var(--primary-action);">
+        Doa Bersama
+       </div>
+       <p class="text-xs mt-2" style="color: var(--text-color); opacity: 0.7;">Penutup kegiatan</p>
+      </div>
+     </div>
+     <p class="paragraph-text text-base sm:text-lg leading-relaxed" style="color: var(--text-color); opacity: 0.95;">Acara dibuka dengan pembacaan ayat suci Al-Qur'an yang dilantunkan dengan merdu oleh salah satu siswa peserta kegiatan, dilanjutkan dengan menyanyikan lagu Indonesia Raya dan Mars PAI. Setelah itu, Ketua KKGPAI Kecamatan Sukodono, <strong style="color: var(--primary-action);">Zainur Rifa'i, S.Pd.I.</strong>, menyampaikan laporan kegiatan. Dalam laporannya, beliau mengungkapkan rasa syukur atas terselenggaranya kegiatan ini dengan lancar dan tertib. Ia juga menyampaikan terima kasih kepada seluruh pihak yang telah mendukung, terutama KKKS Kecamatan Sukodono, para kepala sekolah, serta seluruh guru PAI yang telah bekerja sama dengan baik.</p><!-- Quote Block -->
+     <div class="my-8 pl-6 py-5 rounded-r-xl quote-block" style="border-left: 4px solid var(--primary-action); background: rgba(217,119,6,0.08);">
+      <p class="font-display text-lg sm:text-xl italic leading-relaxed mb-4" style="color: var(--text-color);">"Semoga dengan kegiatan ini anak-anak bisa menjalankan ibadah puasa dengan baik dan lancar, serta menjadi anak yang lebih baik dan disiplin."</p>
+      <div class="flex items-center gap-3">
+       <div class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold shrink-0" style="background: var(--primary-action); color: white;">
+        T
+       </div>
+       <div>
+        <p class="text-sm font-bold" style="color: var(--primary-action);">Tasyu'ah, S.Pd., M.Pd.</p>
+        <p class="text-xs" style="color: var(--text-color); opacity: 0.7;">Ketua KKKS Kecamatan Sukodono</p>
+       </div>
+      </div>
+     </div>
+     <p class="paragraph-text text-base sm:text-lg leading-relaxed" style="color: var(--text-color); opacity: 0.95;">Dalam sambutannya, Ketua KKKS Kecamatan Sukodono, <strong style="color: var(--primary-action);">Tasyu'ah, S.Pd., M.Pd.</strong>, menyampaikan apresiasi yang tinggi kepada KKGPAI atas inisiatif dan kerja kerasnya dalam menyelenggarakan kegiatan yang sangat bermanfaat ini. Ia berharap kegiatan Pesantren Ramadan dapat menjadi wadah pembentukan karakter religius bagi siswa.</p>
+     <p class="paragraph-text text-base sm:text-lg leading-relaxed" style="color: var(--text-color); opacity: 0.95;">Kegiatan pembukaan Pesantren Ramadan tahun ini dikemas dalam bentuk pengajian umum yang menghadirkan penceramah <strong style="color: var(--primary-action);">Bu Nyai Ismi Nur Azizah</strong> dari Sidoarjo. Dalam ceramahnya, beliau menyampaikan pentingnya menanamkan nilai-nilai keimanan dan ketakwaan sejak usia dini. Dengan gaya penyampaian yang santai namun penuh makna, Bu Nyai Ismi berhasil menarik perhatian seluruh peserta. Ia mengajak anak-anak untuk menjadikan Ramadan sebagai bulan latihan diri, memperbanyak ibadah, serta menumbuhkan rasa hormat dan patuh kepada orang tua dan guru.</p><!-- Attendees Section -->
+     <div class="my-8 rounded-xl p-6 border-2" style="background: linear-gradient(135deg, rgba(255,248,240), rgba(255,250,245)); border-color: rgba(217,119,6,0.15);">
+      <h2 class="font-display text-xl font-bold mb-5 flex items-center gap-2" style="color: var(--primary-action);">
+       <svg width="22" height="22" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M23 21v-2a4 4 0 00-3-3.87" /> <path d="M16 3.13a4 4 0 010 7.75" />
+       </svg> </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+       <div class="attendee-badge flex items-center gap-3 rounded-lg p-4" style="background: rgba(217,119,6,0.1); border: 1px solid rgba(217,119,6,0.2);">
+        <div class="w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold shrink-0" style="background: var(--primary-action); color: white;">
+         
+        </div>
+        <div>
+         <p class="text-sm font-bold" style="color: var(--text-color);"></p>
+         <p class="text-xs" style="color: var(--text-color); opacity: 0.7;"></p>
+        </div>
+       </div>
+       <div class="attendee-badge flex items-center gap-3 rounded-lg p-4" style="background: rgba(217,119,6,0.1); border: 1px solid rgba(217,119,6,0.2);">
+        <div class="w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold shrink-0" style="background: var(--primary-action); color: white;">
+         
+        </div>
+        <div>
+        </div>
+        <div>
+         <p class="text-sm font-bold" style="color: var(--text-color);"></p>
+         <p class="text-xs" style="color: var(--text-color); opacity: 0.7;"></p>
+        </div>
+       </div>
+      </div>
+     </div>
+     <p class="paragraph-text text-base sm:text-lg leading-relaxed" style="color: var(--text-color); opacity: 0.95;">Turut hadir dalam kegiatan tersebut PPAI Kecamatan Sukodono, <strong style="color: var(--primary-action);">Siti Aisyah, M.Pd.</strong>, serta Pengawas Korwil Dikbud Kecamatan Sukodono, <strong style="color: var(--primary-action);">Sumiyatin, S.Pd., M.Si.</strong> Kehadiran para tokoh pendidikan dan keagamaan ini menjadi bentuk dukungan nyata terhadap upaya peningkatan kualitas pendidikan agama di sekolah-sekolah dasar. Mereka juga memberikan apresiasi atas kekompakan dan semangat kolaborasi antara guru PAI dan kepala sekolah di wilayah Sukodono.</p>
+     <p class="paragraph-text text-base sm:text-lg leading-relaxed" style="color: var(--text-color); opacity: 0.95;">Acara berlangsung dengan tertib dan penuh kekhidmatan. Para siswa tampak antusias mengikuti setiap rangkaian kegiatan, mulai dari pembukaan hingga sesi ceramah. Di sela-sela kegiatan, juga dilakukan pemberian santunan kepada beberapa peserta didik serta doa bersama agar seluruh rangkaian Pesantren Ramadan tahun 2026 dapat berjalan lancar dan membawa keberkahan bagi semua pihak.</p><!-- Highlight Box -->
+     <div class="my-8 rounded-xl p-7 text-center" style="background: linear-gradient(135deg, rgba(217,119,6,0.12), rgba(22,163,74,0.08)); border: 2px solid rgba(217,119,6,0.2);">
+      <div class="text-5xl mb-4">
+       ✨
+      </div>
+      <p class="font-display text-lg sm:text-xl font-bold leading-relaxed mb-3" style="color: var(--text-color);">"Pesantren Ramadan bukan hanya kegiatan seremonial, tetapi juga bagian dari upaya membentuk generasi muda yang berakhlak mulia, berdisiplin, dan berjiwa sosial tinggi."</p>
+      <p class="text-sm font-semibold" style="color: var(--primary-action);">— Zainur Rifa'i, S.Pd.I.</p>
+     </div>
+     <p class="paragraph-text text-base sm:text-lg leading-relaxed" style="color: var(--text-color); opacity: 0.95;">Menutup kegiatan, Zainur Rifa'i, S.Pd.I., menyampaikan harapan agar semangat kebersamaan dan nilai-nilai yang diperoleh dari kegiatan ini dapat diteruskan di masing-masing sekolah. Ia menegaskan bahwa Pesantren Ramadan bukan hanya kegiatan seremonial, tetapi juga bagian dari upaya membentuk generasi muda yang berakhlak mulia, berdisiplin, dan berjiwa sosial tinggi.</p>
+     <p class="paragraph-text text-base sm:text-lg leading-relaxed" style="color: var(--text-color); opacity: 0.95;">Dengan terselenggaranya kegiatan ini, KKGPAI Kecamatan Sukodono membuktikan komitmennya dalam memperkuat pendidikan agama Islam di sekolah dasar. Melalui kerja sama yang solid antara guru, kepala sekolah, dan lembaga terkait, diharapkan pendidikan agama Islam di Kecamatan Sukodono akan semakin berkualitas dan berdampak positif bagi generasi penerus bangsa.</p>
+    </article><!-- Tags -->
+    <div class="mt-10 pt-6" style="border-top: 1px solid rgba(217,119,6,0.15);">
+     <div class="flex flex-wrap gap-2"><span class="text-xs px-3 py-2 rounded-full font-semibold" style="background: rgba(22,163,74,0.12); color: var(--secondary-action); border: 1px solid rgba(22,163,74,0.25);">#PesantrenRamadan</span> <span class="text-xs px-3 py-2 rounded-full font-semibold" style="background: rgba(217,119,6,0.12); color: var(--primary-action); border: 1px solid rgba(217,119,6,0.25);">#KKGPAI</span> <span class="text-xs px-3 py-2 rounded-full font-semibold" style="background: rgba(22,163,74,0.12); color: var(--secondary-action); border: 1px solid rgba(22,163,74,0.25);">#Sukodono</span> <span class="text-xs px-3 py-2 rounded-full font-semibold" style="background: rgba(217,119,6,0.12); color: var(--primary-action); border: 1px solid rgba(217,119,6,0.25);">#PendidikanIslam</span> <span class="text-xs px-3 py-2 rounded-full font-semibold" style="background: rgba(22,163,74,0.12); color: var(--secondary-action); border: 1px solid rgba(22,163,74,0.25);">#Ramadan2026</span>
+     </div>
+     <a href="">Kembali ke halaman utama ---></a>
+    </div>
+   </main><!-- Footer -->
+   <footer class="w-full mt-8" style="border-top: 1px solid rgba(217,119,6,0.15); background: rgba(255,245,230,0.5);">
+    <div class="max-w-4xl mx-auto px-4 py-8 text-center">
+     <div class="ornament-line w-16 mx-auto mb-4"></div>
+     <p class="text-xs font-semibold" style="color: var(--text-color);">© 2026 KKGPAI Kecamatan Sukodono • Sidoarjo, Jawa Timur</p>
+     <p class="text-xs mt-2" style="color: var(--text-color); opacity: 0.6;">Memperkuat Pendidikan Agama Islam di Sekolah Dasar</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Default configuration with bright colors
+    const defaultConfig = {
+      background_color: '#fef9f0',
+      surface_color: '#fff5e6',
+      text_color: '#2d1f0f',
+      primary_action_color: '#d97706',
+      secondary_action_color: '#16a34a',
+      font_family: 'Source Sans 3',
+      font_size: 17,
+      article_title: 'KKGPAI Kecamatan Sukodono Sukses Gelar Pembukaan Pesantren Ramadan 2026',
+      author_name: 'Redaksi KKGPAI',
+      publish_date: '11 Februari 2026'
+    };
+
+    // Scroll progress bar
+    const wrapper = document.getElementById('app-wrapper');
+    wrapper.addEventListener('scroll', () => {
+      const scrollTop = wrapper.scrollTop;
+      const scrollHeight = wrapper.scrollHeight - wrapper.clientHeight;
+      const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+      document.getElementById('scroll-progress').style.width = progress + '%';
+    });
+
+    // Helper to set CSS variables
+    function setCSSVar(name, value) {
+      document.documentElement.style.setProperty(name, value);
+    }
+
+    // Element SDK initialization
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          const bg = config.background_color || defaultConfig.background_color;
+          const surface = config.surface_color || defaultConfig.surface_color;
+          const text = config.text_color || defaultConfig.text_color;
+          const primary = config.primary_action_color || defaultConfig.primary_action_color;
+          const secondary = config.secondary_action_color || defaultConfig.secondary_action_color;
+          const font = config.font_family || defaultConfig.font_family;
+          const fontSize = config.font_size || defaultConfig.font_size;
+
+          // Apply CSS variables
+          setCSSVar('--bg-color', bg);
+          setCSSVar('--surface-color', surface);
+          setCSSVar('--text-color', text);
+          setCSSVar('--primary-action', primary);
+          setCSSVar('--secondary-action', secondary);
+
+          // Apply background
+          document.body.style.backgroundColor = bg;
+          document.body.style.color = text;
+
+          // Apply fonts
+          const fontStack = `${font}, 'Segoe UI', sans-serif`;
+          document.body.style.fontFamily = fontStack;
+
+          // Apply font to body text paragraphs
+          document.querySelectorAll('.paragraph-text').forEach(el => {
+            el.style.fontFamily = fontStack;
+            el.style.fontSize = `${fontSize}px`;
+            el.style.color = text;
+          });
+
+          // Apply font to display elements
+          const displayStack = `'Playfair Display', ${font}, Georgia, serif`;
+          document.querySelectorAll('.font-display').forEach(el => {
+            el.style.fontFamily = displayStack;
+          });
+
+          // Font size scaling
+          const titleEl = document.getElementById('article-title');
+          if (titleEl) {
+            titleEl.style.fontSize = `${fontSize * 2.4}px`;
+            titleEl.style.color = text;
+          }
+
+          // Update text content from config
+          const title = config.article_title || defaultConfig.article_title;
+          const author = config.author_name || defaultConfig.author_name;
+          const date = config.publish_date || defaultConfig.publish_date;
+
+          if (titleEl) titleEl.textContent = title;
+
+          const metaAuthor = document.getElementById('meta-author');
+          if (metaAuthor) metaAuthor.textContent = author;
+
+          const metaDate = document.getElementById('meta-date');
+          if (metaDate) metaDate.textContent = 'Rabu, ' + date;
+
+          const headerDate = document.getElementById('header-date');
+          if (headerDate) headerDate.textContent = date;
+
+          // Update colors on named elements
+          document.querySelectorAll('strong').forEach(el => {
+            el.style.color = primary;
+          });
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['article_title', config.article_title || defaultConfig.article_title],
+          ['author_name', config.author_name || defaultConfig.author_name],
+          ['publish_date', config.publish_date || defaultConfig.publish_date]
+        ])
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cc45d126719a3d9',t:'MTc3MDgxODMzMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+ botton</p><a href="index2.html" class="inline-flex items-center gap-2 text-emerald-600 hover:text-emerald-700 font-medium text-sm"> Baca Selengkapnya 
+</html>

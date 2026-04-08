@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KKGPAI Kecamatan Sukodono</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@700;800&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#1a3c34',
+            sage: '#2d6a4f',
+            sand: '#f4f0e8',
+            gold: '#c8a45c',
+            ink: '#1a1a1a'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .font-display { font-family: 'Playfair Display', serif; }
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #c8a45c; transition: width 0.3s; }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+    .card-hover { transition: transform 0.3s, box-shadow 0.3s; }
+    .card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.12); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-up { animation: fadeUp 0.6s ease forwards; }
+    .fade-up-d1 { animation-delay: 0.1s; opacity: 0; }
+    .fade-up-d2 { animation-delay: 0.2s; opacity: 0; }
+    .fade-up-d3 { animation-delay: 0.3s; opacity: 0; }
+    .fade-up-d4 { animation-delay: 0.4s; opacity: 0; }
+    .page-section { display: none; }
+    .page-section.active { display: block; animation: fadeUp 0.4s ease; }
+    .mobile-menu { transform: translateX(100%); transition: transform 0.35s cubic-bezier(0.4,0,0.2,1); }
+    .mobile-menu.open { transform: translateX(0); }
+    .overlay { opacity: 0; pointer-events: none; transition: opacity 0.35s; }
+    .overlay.open { opacity: 1; pointer-events: auto; }
+    .submenu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+    .submenu.open { max-height: 200px; }
+    .pattern-dots { background-image: radial-gradient(circle, #c8a45c22 1px, transparent 1px); background-size: 20px 20px; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-thumb { background: #2d6a4f; border-radius: 3px; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-sand">
+  <div id="app" class="w-full h-full overflow-auto flex flex-col">
+   <!-- Navbar -->
+   <header id="navbar" class="fixed top-0 left-0 w-full z-50 bg-forest/95 backdrop-blur-md shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+     <a href="#" class="flex items-center gap-2" aria-label="Beranda">
+      <div class="w-10 h-10 rounded-full bg-gold flex items-center justify-center">
+       <span class="text-forest font-bold text-lg">K</span>
+      </div>
+      <div class="hidden sm:block">
+       <div class="text-white font-bold text-sm leading-tight">
+        KKGPAI
+       </div>
+       <div class="text-gold text-xs">
+        Kec. Sukodono
+       </div>
+      </div></a> <!-- Desktop Nav -->
+     <nav class="hidden lg:flex items-center gap-1" aria-label="Menu utama">
+      <button class="nav-btn nav-link text-white text-sm px-3 py-2 rounded hover:bg-white/10 transition" data-page="beranda">Beranda</button> <button class="nav-btn nav-link text-white text-sm px-3 py-2 rounded hover:bg-white/10 transition" data-page="festival">Festival PAI</button> <button class="nav-btn nav-link text-white text-sm px-3 py-2 rounded hover:bg-white/10 transition" data-page="administrasi">Administrasi</button>
+      <div class="relative group">
+       <button class="nav-link text-white text-sm px-3 py-2 rounded hover:bg-white/10 transition flex items-center gap-1" aria-expanded="false" aria-haspopup="true"> Profil KKG <i data-lucide="chevron-down" style="width:14px;height:14px;"></i> </button>
+       <div class="absolute top-full left-0 mt-1 bg-white rounded-lg shadow-xl py-2 w-52 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+        <button class="nav-btn w-full text-left block px-4 py-2 text-sm text-ink hover:bg-sand transition" data-page="visi-misi">Visi &amp; Misi</button> <button class="nav-btn w-full text-left block px-4 py-2 text-sm text-ink hover:bg-sand transition" data-page="struktur">Struktur Organisasi</button> <button class="nav-btn w-full text-left block px-4 py-2 text-sm text-ink hover:bg-sand transition" data-page="jobdesc">Job Deskripsi</button>
+       </div>
+      </div><button class="nav-btn nav-link text-white text-sm px-3 py-2 rounded hover:bg-white/10 transition" data-page="program">Program Kerja</button> <button class="nav-btn nav-link text-white text-sm px-3 py-2 rounded hover:bg-white/10 transition" data-page="berita">Berita</button> <button class="nav-btn nav-link text-white text-sm px-3 py-2 rounded hover:bg-white/10 transition" data-page="galeri">Galeri</button> <button class="nav-btn nav-link text-white text-sm px-3 py-2 rounded hover:bg-white/10 transition" data-page="kontak">Kontak</button>
+     </nav><!-- Mobile Toggle --> <button id="menu-toggle" class="lg:hidden text-white p-2 rounded-lg hover:bg-white/10 transition" aria-label="Buka menu"> <i data-lucide="menu" style="width:24px;height:24px;"></i> </button>
+    </div>
+   </header><!-- Mobile Menu Overlay -->
+   <div id="overlay" class="overlay fixed inset-0 bg-black/50 z-40"></div><!-- Mobile Menu -->
+   <nav id="mobile-menu" class="mobile-menu fixed top-0 right-0 h-full w-72 bg-forest z-50 shadow-2xl overflow-y-auto" aria-label="Menu mobile">
+    <div class="flex items-center justify-between p-4 border-b border-white/10">
+     <span class="text-gold font-bold">Menu</span> <button id="menu-close" class="text-white p-1" aria-label="Tutup menu"> <i data-lucide="x" style="width:24px;height:24px;"></i> </button>
+    </div>
+    <div class="py-2">
+     <button class="nav-btn mobile-link block w-full text-left px-6 py-3 text-white hover:bg-white/10 transition text-sm" data-page="beranda">Beranda</button> <button class="nav-btn mobile-link block w-full text-left px-6 py-3 text-white hover:bg-white/10 transition text-sm" data-page="festival">Festival PAI</button> <button class="nav-btn mobile-link block w-full text-left px-6 py-3 text-white hover:bg-white/10 transition text-sm" data-page="administrasi">Administrasi</button>
+     <div>
+      <button id="profil-toggle" class="w-full flex items-center justify-between px-6 py-3 text-white hover:bg-white/10 transition text-sm"> Profil KKG <i data-lucide="chevron-down" style="width:14px;height:14px;" class="transition-transform duration-300"></i> </button>
+      <div id="profil-submenu" class="submenu bg-white/5">
+       <button class="nav-btn mobile-link block w-full text-left px-10 py-2.5 text-white/80 hover:text-white hover:bg-white/10 transition text-sm" data-page="visi-misi">Visi &amp; Misi</button> <button class="nav-btn mobile-link block w-full text-left px-10 py-2.5 text-white/80 hover:text-white hover:bg-white/10 transition text-sm" data-page="struktur">Struktur Organisasi</button> <button class="nav-btn mobile-link block w-full text-left px-10 py-2.5 text-white/80 hover:text-white hover:bg-white/10 transition text-sm" data-page="jobdesc">Job Deskripsi</button>
+      </div>
+     </div><button class="nav-btn mobile-link block w-full text-left px-6 py-3 text-white hover:bg-white/10 transition text-sm" data-page="program">Program Kerja</button> <button class="nav-btn mobile-link block w-full text-left px-6 py-3 text-white hover:bg-white/10 transition text-sm" data-page="berita">Berita</button> <button class="nav-btn mobile-link block w-full text-left px-6 py-3 text-white hover:bg-white/10 transition text-sm" data-page="galeri">Galeri</button> <button class="nav-btn mobile-link block w-full text-left px-6 py-3 text-white hover:bg-white/10 transition text-sm" data-page="kontak">Kontak</button>
+    </div>
+   </nav><!-- Content Container -->
+   <div id="content-container" class="flex-1 overflow-auto pt-20">
+    <!-- Beranda -->
+    <section id="beranda" class="page-section active relative pt-10 pb-10 overflow-hidden">
+     <div class="absolute inset-0 bg-gradient-to-br from-forest via-sage to-forest"></div>
+     <div class="absolute inset-0 pattern-dots opacity-30"></div>
+     <div class="relative max-w-6xl mx-auto px-4 py-12 md:py-20 text-center">
+      <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur rounded-full px-4 py-1.5 mb-6 fade-up">
+       <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span> <span class="text-gold text-xs font-medium tracking-wide uppercase">Kelompok Kerja Guru PAI</span>
+      </div>
+      <h1 id="hero-title" class="font-display text-3xl md:text-5xl lg:text-6xl text-white leading-tight mb-4 fade-up fade-up-d1">KKGPAI<br>
+        Kecamatan Sukodono</h1>
+      <p id="hero-subtitle" class="text-white/70 text-base md:text-lg max-w-xl mx-auto mb-8 fade-up fade-up-d2">Meningkatkan kompetensi dan profesionalisme Guru Pendidikan Agama Islam di Kecamatan Sukodono</p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center fade-up fade-up-d3">
+       <button onclick="showPage('program')" class="bg-gold text-forest font-semibold px-6 py-3 rounded-lg hover:bg-yellow-400 transition shadow-lg">Program Kerja</button> <button onclick="showPage('kontak')" class="border border-white/30 text-white font-medium px-6 py-3 rounded-lg hover:bg-white/10 transition">Hubungi Kami</button>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-12 fade-up fade-up-d4">
+       <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+        <div class="text-2xl md:text-3xl font-bold text-gold">
+         50+
+        </div>
+        <div class="text-white/60 text-xs mt-1">
+         Guru PAI
+        </div>
+       </div>
+       <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+        <div class="text-2xl md:text-3xl font-bold text-gold">
+         30+
+        </div>
+        <div class="text-white/60 text-xs mt-1">
+         Sekolah
+        </div>
+       </div>
+       <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+        <div class="text-2xl md:text-3xl font-bold text-gold">
+         12
+        </div>
+        <div class="text-white/60 text-xs mt-1">
+         Program
+        </div>
+       </div>
+       <div class="bg-white/10 backdrop-blur rounded-xl p-4">
+        <div class="text-2xl md:text-3xl font-bold text-gold">
+         15+
+        </div>
+        <div class="text-white/60 text-xs mt-1">
+         Tahun
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Festival PAI -->
+    <section id="festival" class="page-section py-12 md:py-16 bg-sand">
+     <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-10">
+       <span class="text-gold text-xs font-semibold tracking-widest uppercase">Acara Unggulan</span>
+       <h2 class="font-display text-2xl md:text-4xl text-forest mt-2">Festival PAI</h2>
+       <div class="w-16 h-1 bg-gold mx-auto mt-4 rounded-full"></div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 mb-12">
+       <div class="card-hover bg-white rounded-2xl p-6 shadow-md border border-sage/10">
+        <div class="w-12 h-12 rounded-xl bg-forest/10 flex items-center justify-center mb-4">
+         <i data-lucide="book-open" style="width:24px;height:24px;color:#1a3c34;"></i>
+        </div>
+        <h3 class="font-bold text-forest text-lg mb-2">Lomba Tahfidz</h3>
+        <p class="text-ink/60 text-sm leading-relaxed">Kompetisi hafalan Al-Quran antar siswa SD/MI se-Kecamatan Sukodono untuk menumbuhkan cinta terhadap Al-Quran.</p>
+       </div>
+       <div class="card-hover bg-white rounded-2xl p-6 shadow-md border border-sage/10">
+        <div class="w-12 h-12 rounded-xl bg-forest/10 flex items-center justify-center mb-4">
+         <i data-lucide="mic" style="width:24px;height:24px;color:#1a3c34;"></i>
+        </div>
+        <h3 class="font-bold text-forest text-lg mb-2">Lomba Adzan</h3>
+        <p class="text-ink/60 text-sm leading-relaxed">Ajang kreativitas dan keindahan suara dalam mengumandangkan adzan bagi siswa-siswi.</p>
+       </div>
+       <div class="card-hover bg-white rounded-2xl p-6 shadow-md border border-sage/10">
+        <div class="w-12 h-12 rounded-xl bg-forest/10 flex items-center justify-center mb-4">
+         <i data-lucide="pen-tool" style="width:24px;height:24px;color:#1a3c34;"></i>
+        </div>
+        <h3 class="font-bold text-forest text-lg mb-2">Lomba Kaligrafi</h3>
+        <p class="text-ink/60 text-sm leading-relaxed">Kompetisi seni menulis indah huruf Arab sebagai bentuk apresiasi terhadap keindahan Islam.</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- Administrasi -->
+    <section id="administrasi" class="page-section py-12 md:py-16">
+     <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-10">
+       <span class="text-gold text-xs font-semibold tracking-widest uppercase">Dokumen</span>
+       <h2 class="font-display text-2xl md:text-4xl text-forest mt-2">Administrasi</h2>
+       <div class="w-16 h-1 bg-gold mx-auto mt-4 rounded-full"></div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8"><a href="https://siagapendis.kemenag.go.id/" target="_blank" rel="noopener noreferrer" class="card-hover flex flex-col items-center gap-3 bg-white rounded-xl p-5 cursor-pointer shadow-md hover:shadow-lg transition border-t-4 border-forest">
+        <div class="w-12 h-12 rounded-lg bg-forest/10 flex items-center justify-center">
+         <i data-lucide="database" style="width:24px;height:24px;color:#1a3c34;"></i>
+        </div>
+        <div class="text-center">
+         <div class="font-semibold text-sm text-forest">
+          SIAGA
+         </div>
+         <div class="text-xs text-ink/50 mt-1">
+          Sistem Data Pendis
+         </div>
+        </div>
+        <div class="text-xs text-gold flex items-center gap-1">
+         Buka <i data-lucide="external-link" style="width:12px;height:12px;"></i>
+        </div></a> <a href="https://pakis.kemenagsimeulue.online/partner/emis/" target="_blank" rel="noopener noreferrer" class="card-hover flex flex-col items-center gap-3 bg-white rounded-xl p-5 cursor-pointer shadow-md hover:shadow-lg transition border-t-4 border-sage">
+        <div class="w-12 h-12 rounded-lg bg-sage/10 flex items-center justify-center">
+         <i data-lucide="school" style="width:24px;height:24px;color:#2d6a4f;"></i>
+        </div>
+        <div class="text-center">
+         <div class="font-semibold text-sm text-forest">
+          EMIS
+         </div>
+         <div class="text-xs text-ink/50 mt-1">
+          Data Sekolah &amp; Siswa
+         </div>
+        </div>
+        <div class="text-xs text-gold flex items-center gap-1">
+         Buka <i data-lucide="external-link" style="width:12px;height:12px;"></i>
+        </div></a> <a href="https://e-buddy.sidoarjokab.go.id" target="_blank" rel="noopener noreferrer" class="card-hover flex flex-col items-center gap-3 bg-white rounded-xl p-5 cursor-pointer shadow-md hover:shadow-lg transition border-t-4 border-forest">
+        <div class="w-12 h-12 rounded-lg bg-forest/10 flex items-center justify-center">
+         <i data-lucide="users" style="width:24px;height:24px;color:#1a3c34;"></i>
+        </div>
+        <div class="text-center">
+         <div class="font-semibold text-sm text-forest">
+          E-Buddy
+         </div>
+         <div class="text-xs text-ink/50 mt-1">
+          Portal Sidoarjo
+         </div>
+        </div>
+        <div class="text-xs text-gold flex items-center gap-1">
+         Buka <i data-lucide="external-link" style="width:12px;height:12px;"></i>
+        </div></a> <a href="https://asndigital.bkn.go.id/" target="_blank" rel="noopener noreferrer" class="card-hover flex flex-col items-center gap-3 bg-white rounded-xl p-5 cursor-pointer shadow-md hover:shadow-lg transition border-t-4 border-sage">
+        <div class="w-12 h-12 rounded-lg bg-sage/10 flex items-center justify-center">
+         <i data-lucide="briefcase" style="width:24px;height:24px;color:#2d6a4f;"></i>
+        </div>
+        <div class="text-center">
+         <div class="font-semibold text-sm text-forest">
+          MyASN
+         </div>
+         <div class="text-xs text-ink/50 mt-1">
+          Data ASN Digital
+         </div>
+        </div>
+        <div class="text-xs text-gold flex items-center gap-1">
+         Buka <i data-lucide="external-link" style="width:12px;height:12px;"></i>
+        </div></a> <a href="https://smartasn.sidoarjokab.go.id/" target="_blank" rel="noopener noreferrer" class="card-hover flex flex-col items-center gap-3 bg-white rounded-xl p-5 cursor-pointer shadow-md hover:shadow-lg transition border-t-4 border-forest">
+        <div class="w-12 h-12 rounded-lg bg-forest/10 flex items-center justify-center">
+         <i data-lucide="smart-watch" style="width:24px;height:24px;color:#1a3c34;"></i>
+        </div>
+        <div class="text-center">
+         <div class="font-semibold text-sm text-forest">
+          Smart ASN
+         </div>
+         <div class="text-xs text-ink/50 mt-1">
+          Sistem Sidoarjo
+         </div>
+        </div>
+        <div class="text-xs text-gold flex items-center gap-1">
+         Buka <i data-lucide="external-link" style="width:12px;height:12px;"></i>
+        </div></a> <a href="https://gtk.belajar.kemendikdasmen.go.id/" target="_blank" rel="noopener noreferrer" class="card-hover flex flex-col items-center gap-3 bg-white rounded-xl p-5 cursor-pointer shadow-md hover:shadow-lg transition border-t-4 border-sage">
+        <div class="w-12 h-12 rounded-lg bg-sage/10 flex items-center justify-center">
+         <i data-lucide="book" style="width:24px;height:24px;color:#2d6a4f;"></i>
+        </div>
+        <div class="text-center">
+         <div class="font-semibold text-sm text-forest">
+          SimPKB
+         </div>
+         <div class="text-xs text-ink/50 mt-1">
+          Pengembangan Kompetensi GTK
+         </div>
+        </div>
+        <div class="text-xs text-gold flex items-center gap-1">
+         Buka <i data-lucide="external-link" style="width:12px;height:12px;"></i>
+        </div></a> <a href="https://info.gtk.kemendikdasmen.go.id/info" target="_blank" rel="noopener noreferrer" class="card-hover flex flex-col items-center gap-3 bg-white rounded-xl p-5 cursor-pointer shadow-md hover:shadow-lg transition border-t-4 border-forest">
+        <div class="w-12 h-12 rounded-lg bg-forest/10 flex items-center justify-center">
+         <i data-lucide="info" style="width:24px;height:24px;color:#1a3c34;"></i>
+        </div>
+        <div class="text-center">
+         <div class="font-semibold text-sm text-forest">
+          Info GTK
+         </div>
+         <div class="text-xs text-ink/50 mt-1">
+          Info Guru &amp; Tenaga Kependidikan
+         </div>
+        </div>
+        <div class="text-xs text-gold flex items-center gap-1">
+         Buka <i data-lucide="external-link" style="width:12px;height:12px;"></i>
+        </div></a> <a href="https://guru.kemendikdasmen.go.id" target="_blank" rel="noopener noreferrer" class="card-hover flex flex-col items-center gap-3 bg-white rounded-xl p-5 cursor-pointer shadow-md hover:shadow-lg transition border-t-4 border-sage">
+        <div class="w-12 h-12 rounded-lg bg-sage/10 flex items-center justify-center">
+         <i data-lucide="home" style="width:24px;height:24px;color:#2d6a4f;"></i>
+        </div>
+        <div class="text-center">
+         <div class="font-semibold text-sm text-forest">
+          Ruang GTK
+         </div>
+         <div class="text-xs text-ink/50 mt-1">
+          Platform Guru Kemendikdasmen
+         </div>
+        </div>
+        <div class="text-xs text-gold flex items-center gap-1">
+         Buka <i data-lucide="external-link" style="width:12px;height:12px;"></i>
+        </div></a>
+      </div>
+      <div class="bg-gold/10 border border-gold/20 rounded-xl p-6 text-center">
+       <div class="flex items-center justify-center gap-2 mb-2">
+        <i data-lucide="info" style="width:20px;height:20px;color:#c8a45c;"></i> <span class="font-semibold text-forest text-sm">Catatan Penting</span>
+       </div>
+       <p class="text-sm text-ink/70">Gunakan link di atas untuk mengakses portal administrasi dan data guru. Setiap portal memiliki login terpisah sesuai dengan akun Anda masing-masing.</p>
+      </div>
+     </div>
+    </section><!-- Visi Misi -->
+    <section id="visi-misi" class="page-section py-12 md:py-16 bg-sand">
+     <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-10">
+       <span class="text-gold text-xs font-semibold tracking-widest uppercase">Profil KKG</span>
+       <h2 class="font-display text-2xl md:text-4xl text-forest mt-2">Visi &amp; Misi</h2>
+       <div class="w-16 h-1 bg-gold mx-auto mt-4 rounded-full"></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+       <div class="bg-forest rounded-2xl p-8 text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-gold/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
+        <div class="relative">
+         <div class="flex items-center gap-3 mb-4">
+          <div class="w-10 h-10 rounded-full bg-gold/20 flex items-center justify-center">
+           <i data-lucide="eye" style="width:20px;height:20px;color:#c8a45c;"></i>
+          </div>
+          <h3 class="text-xl font-bold">Visi</h3>
+         </div>
+         <p class="text-white/80 leading-relaxed text-sm">Terwujudnya guru PAI yang profesional, inovatif, dan berakhlak mulia dalam menciptakan generasi yang beriman, bertaqwa, dan berilmu pengetahuan di Kecamatan Sukodono.</p>
+        </div>
+       </div>
+       <div class="bg-white rounded-2xl p-8 shadow-md border border-sage/10">
+        <div class="flex items-center gap-3 mb-4">
+         <div class="w-10 h-10 rounded-full bg-forest/10 flex items-center justify-center">
+          <i data-lucide="target" style="width:20px;height:20px;color:#1a3c34;"></i>
+         </div>
+         <h3 class="text-xl font-bold text-forest">Misi</h3>
+        </div>
+        <ul class="space-y-3">
+         <li class="flex gap-3 text-sm text-ink/70"><span class="w-5 h-5 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0 mt-0.5"> <i data-lucide="check" style="width:12px;height:12px;color:#c8a45c;"></i> </span> Meningkatkan kompetensi pedagogik dan profesional guru PAI</li>
+         <li class="flex gap-3 text-sm text-ink/70"><span class="w-5 h-5 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0 mt-0.5"> <i data-lucide="check" style="width:12px;height:12px;color:#c8a45c;"></i> </span> Mengembangkan metode pembelajaran PAI yang inovatif</li>
+         <li class="flex gap-3 text-sm text-ink/70"><span class="w-5 h-5 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0 mt-0.5"> <i data-lucide="check" style="width:12px;height:12px;color:#c8a45c;"></i> </span> Membangun jaringan silaturahmi antar guru PAI</li>
+         <li class="flex gap-3 text-sm text-ink/70"><span class="w-5 h-5 rounded-full bg-gold/20 flex items-center justify-center flex-shrink-0 mt-0.5"> <i data-lucide="check" style="width:12px;height:12px;color:#c8a45c;"></i> </span> Menyelenggarakan kegiatan yang meningkatkan kualitas pendidikan agama Islam</li>
+        </ul>
+       </div>
+      </div>
+     </div>
+    </section><!-- Struktur Organisasi -->
+    <section id="struktur" class="page-section py-12 md:py-16">
+     <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-10">
+       <span class="text-gold text-xs font-semibold tracking-widest uppercase">Profil KKG</span>
+       <h2 class="font-display text-2xl md:text-4xl text-forest mt-2">Struktur Organisasi</h2>
+       <div class="w-16 h-1 bg-gold mx-auto mt-4 rounded-full"></div>
+      </div><!-- Pembina & Penasehat -->
+      <div class="mb-12">
+       <h3 class="text-sm font-semibold text-gold uppercase tracking-wider mb-6 text-center">Pembina &amp; Penasehat</h3>
+       <div class="grid sm:grid-cols-2 gap-3 max-w-2xl mx-auto">
+        <div class="bg-forest/5 rounded-lg p-3 border-l-4 border-gold">
+         <div class="text-xs font-semibold text-forest">
+          Pembina
+         </div>
+         <div class="text-xs text-ink/70 font-medium mt-0.5">
+          Siti Aisyah, M.Pd
+         </div>
+         <div class="text-xs text-ink/50">
+          PPAI Kec. Sukodono
+         </div>
+        </div>
+        <div class="bg-forest/5 rounded-lg p-3 border-l-4 border-gold">
+         <div class="text-xs font-semibold text-forest">
+          Pembina
+         </div>
+         <div class="text-xs text-ink/70 font-medium mt-0.5">
+          Sumiyatin, S.Pd., M.Si
+         </div>
+         <div class="text-xs text-ink/50">
+          Korwil Dikbud Sukodono
+         </div>
+        </div>
+        <div class="bg-forest/5 rounded-lg p-3 border-l-4 border-gold">
+         <div class="text-xs font-semibold text-forest">
+          Penasehat
+         </div>
+         <div class="text-xs text-ink/70 font-medium mt-0.5">
+          Tasu'ah, S.Pd., M.Pd.
+         </div>
+         <div class="text-xs text-ink/50">
+          Ketua K3S
+         </div>
+        </div>
+        <div class="bg-forest/5 rounded-lg p-3 border-l-4 border-gold">
+         <div class="text-xs font-semibold text-forest">
+          Penasehat
+         </div>
+         <div class="text-xs text-ink/70 font-medium mt-0.5">
+          Dielfi Mariana, S.Ag, M.Pd.
+         </div>
+         <div class="text-xs text-ink/50">
+          K3S bidang PAI
+         </div>
+        </div>
+       </div>
+      </div><!-- Pengurus Inti -->
+      <div class="mb-10">
+       <h3 class="text-sm font-semibold text-gold uppercase tracking-wider mb-6 text-center">Pengurus Inti Masa Bakti 2026-2030</h3>
+       <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+        <div class="bg-forest text-white rounded-xl p-4 shadow-md">
+         <div class="text-xs font-semibold text-gold mb-2">
+          KETUA
+         </div>
+         <div class="font-bold text-sm">
+          Zainul Rifa'i, S.Pd.I
+         </div>
+         <div class="text-xs text-gold/70 mt-1">
+          SDN Suko
+         </div>
+        </div>
+        <div class="bg-sage text-white rounded-xl p-4 shadow-md">
+         <div class="text-xs font-semibold text-gold mb-2">
+          WAKIL KETUA
+         </div>
+         <div class="font-bold text-sm">
+          Deni Fahruddin, S.Pd.I
+         </div>
+         <div class="text-xs text-gold/70 mt-1">
+          SDN Pekarungan
+         </div>
+        </div>
+        <div class="bg-forest text-white rounded-xl p-4 shadow-md">
+         <div class="text-xs font-semibold text-gold mb-2">
+          SEKRETARIS 1
+         </div>
+         <div class="font-bold text-sm">
+          Sri Puji Wulandari, S.Pd.I
+         </div>
+         <div class="text-xs text-gold/70 mt-1">
+          SDN Panjunan
+         </div>
+        </div>
+        <div class="bg-sage text-white rounded-xl p-4 shadow-md">
+         <div class="text-xs font-semibold text-gold mb-2">
+          SEKRETARIS 2
+         </div>
+         <div class="font-bold text-sm">
+          Mauidah Khasanah, S.Pd
+         </div>
+         <div class="text-xs text-gold/70 mt-1">
+          SDN Jumputrejo
+         </div>
+        </div>
+        <div class="bg-forest text-white rounded-xl p-4 shadow-md">
+         <div class="text-xs font-semibold text-gold mb-2">
+          BENDAHARA 1
+         </div>
+         <div class="font-bold text-sm">
+          Mila Nur Fauziah, S.Pd.I
+         </div>
+         <div class="text-xs text-gold/70 mt-1">
+          SDN Klagen
+         </div>
+        </div>
+        <div class="bg-sage text-white rounded-xl p-4 shadow-md">
+         <div class="text-xs font-semibold text-gold mb-2">
+          BENDAHARA 2
+         </div>
+         <div class="font-bold text-sm">
+          Masruroh, S.Pd.I
+         </div>
+         <div class="text-xs text-gold/70 mt-1">
+          SDN Pademonegoro
+         </div>
+        </div>
+       </div>
+      </div><!-- Seksi Bidang Kerja -->
+      <div>
+       <h3 class="text-sm font-semibold text-gold uppercase tracking-wider mb-6 text-center">Seksi Bidang Kerja</h3>
+       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Seksi 1 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md border-t-4 border-forest">
+         <div class="bg-forest/5 px-4 py-3">
+          <div class="font-semibold text-forest text-sm flex items-center gap-2">
+           <i data-lucide="briefcase" style="width:16px;height:16px;"></i> Pengembangan Karir &amp; Profesi
+          </div>
+         </div>
+         <div class="p-4 space-y-2">
+          <div class="bg-gold/15 rounded p-2.5 border-l-2 border-gold">
+           <div class="text-xs font-semibold text-forest">
+            Koordinator
+           </div>
+           <div class="text-xs text-ink/70 font-medium mt-0.5">
+            Luluk Sudi Wahono, S.Pd.I
+           </div>
+           <div class="text-xs text-ink/50">
+            SDN Suko
+           </div>
+          </div>
+          <div class="space-y-1.5 pt-1.5 border-t border-gold/20">
+           <div class="text-xs"><span class="font-medium text-forest">Siti Khumairo, S.Pd.</span><br><span class="text-ink/50">SDN Pekarungan</span>
+           </div>
+           <div class="text-xs"><span class="font-medium text-forest">Siti Chodijah, S.Pd.I</span><br><span class="text-ink/50">SDN Masanganwetan</span>
+           </div>
+           <div class="text-xs"><span class="font-medium text-forest">Mochamad Furqon, S.Pd.I</span><br><span class="text-ink/50">SDI Al-Chusnaini</span>
+           </div>
+          </div>
+         </div>
+        </div><!-- Seksi 2 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md border-t-4 border-sage">
+         <div class="bg-sage/5 px-4 py-3">
+          <div class="font-semibold text-forest text-sm flex items-center gap-2">
+           <i data-lucide="heart-handshake" style="width:16px;height:16px;"></i> Dakwah &amp; Sosial
+          </div>
+         </div>
+         <div class="p-4 space-y-2">
+          <div class="bg-gold/15 rounded p-2.5 border-l-2 border-gold">
+           <div class="text-xs font-semibold text-forest">
+            Koordinator
+           </div>
+           <div class="text-xs text-ink/70 font-medium mt-0.5">
+            Ahmad Rosul, S.Pd.I
+           </div>
+           <div class="text-xs text-ink/50">
+            SDN Klagen
+           </div>
+          </div>
+          <div class="space-y-1.5 pt-1.5 border-t border-sage/20">
+           <div class="text-xs"><span class="font-medium text-forest">Aminatuz Zuhriyah, S.Pd.</span><br><span class="text-ink/50">SDN Anggaswangi 1</span>
+           </div>
+           <div class="text-xs"><span class="font-medium text-forest">Aprilian Aditya Firnanda S.Pd.</span><br><span class="text-ink/50">SDN Sukodono 1</span>
+           </div>
+           <div class="text-xs"><span class="font-medium text-forest">Ahmad Syahrudin, S.Pd.</span><br><span class="text-ink/50">SDN Sambungrejo</span>
+           </div>
+          </div>
+         </div>
+        </div><!-- Seksi 3 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md border-t-4 border-gold">
+         <div class="bg-gold/5 px-4 py-3">
+          <div class="font-semibold text-forest text-sm flex items-center gap-2">
+           <i data-lucide="book-open" style="width:16px;height:16px;"></i> Pendidikan
+          </div>
+         </div>
+         <div class="p-4 space-y-2">
+          <div class="bg-gold/15 rounded p-2.5 border-l-2 border-gold">
+           <div class="text-xs font-semibold text-forest">
+            Koordinator
+           </div>
+           <div class="text-xs text-ink/70 font-medium mt-0.5">
+            Muhammad Muzakky A, S.Pd.
+           </div>
+           <div class="text-xs text-ink/50">
+            SDN Kebongagung 2
+           </div>
+          </div>
+          <div class="space-y-1.5 pt-1.5 border-t border-gold/20">
+           <div class="text-xs"><span class="font-medium text-forest">Putri Nur Jannah, S.Pd</span><br><span class="text-ink/50">SDN Suruh</span>
+           </div>
+           <div class="text-xs"><span class="font-medium text-forest">Miftahul Khusna, S.Pd.I</span><br><span class="text-ink/50">SDN Ngaresrejo</span>
+           </div>
+           <div class="text-xs"><span class="font-medium text-forest">Istiqomah Nining, S.Pd.I</span><br><span class="text-ink/50">SDIT Nurul Fikri</span>
+           </div>
+          </div>
+         </div>
+        </div><!-- Seksi 4 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md border-t-4 border-forest">
+         <div class="bg-forest/5 px-4 py-3">
+          <div class="font-semibold text-forest text-sm flex items-center gap-2">
+           <i data-lucide="cpu" style="width:16px;height:16px;"></i> Informasi &amp; Teknologi
+          </div>
+         </div>
+         <div class="p-4 space-y-2">
+          <div class="bg-gold/15 rounded p-2.5 border-l-2 border-gold">
+           <div class="text-xs font-semibold text-forest">
+            Koordinator
+           </div>
+           <div class="text-xs text-ink/70 font-medium mt-0.5">
+            Adib Faisol Iqbal, S.Pd.
+           </div>
+           <div class="text-xs text-ink/50">
+            SDN Jogosatru
+           </div>
+          </div>
+          <div class="space-y-1.5 pt-1.5 border-t border-forest/20">
+           <div class="text-xs"><span class="font-medium text-forest">Moch. Choirul Mahdi, S.Pd.I</span><br><span class="text-ink/50">SDN Kebunagung 1</span>
+           </div>
+           <div class="text-xs"><span class="font-medium text-forest">Fatimatus Zainiyah, S.Pd.</span><br><span class="text-ink/50">SDI A. Education</span>
+           </div>
+           <div class="text-xs"><span class="font-medium text-forest">Muhammad Yusuf Marta Tilar, S.Pd</span><br><span class="text-ink/50">SDN Masangankulon</span>
+           </div>
+          </div>
+         </div>
+        </div><!-- Seksi 5 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md border-t-4 border-sage">
+         <div class="bg-sage/5 px-4 py-3">
+          <div class="font-semibold text-forest text-sm flex items-center gap-2">
+           <i data-lucide="star" style="width:16px;height:16px;"></i> Pengembangan Siswa
+          </div>
+         </div>
+         <div class="p-4 space-y-2">
+          <div class="bg-gold/15 rounded p-2.5 border-l-2 border-gold">
+           <div class="text-xs font-semibold text-forest">
+            Koordinator
+           </div>
+           <div class="text-xs text-ink/70 font-medium mt-0.5">
+            M. Aunur Rofiq, S.Pd.
+           </div>
+           <div class="text-xs text-ink/50">
+            SDN Klagen
+           </div>
+          </div>
+          <div class="space-y-1.5 pt-1.5 border-t border-sage/20">
+           <div class="text-xs"><span class="font-medium text-forest">Fenny Idayatin, S.Pd.I</span><br><span class="text-ink/50">SDI Ar-Rahmah</span>
+           </div>
+           <div class="text-xs"><span class="font-medium text-forest">Ach. Mujtahid Akbar, S.Pd.</span><br><span class="text-ink/50">SDN Plumbungan</span>
+           </div>
+          </div>
+         </div>
+        </div><!-- Seksi 6 -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-md border-t-4 border-gold">
+         <div class="bg-gold/5 px-4 py-3">
+          <div class="font-semibold text-forest text-sm flex items-center gap-2">
+           <i data-lucide="users-2" style="width:16px;height:16px;"></i> Organisasi &amp; Humas
+          </div>
+         </div>
+         <div class="p-4 space-y-2">
+          <div class="bg-gold/15 rounded p-2.5 border-l-2 border-gold">
+           <div class="text-xs font-semibold text-forest">
+            Koordinator
+           </div>
+           <div class="text-xs text-ink/70 font-medium mt-0.5">
+            Rayi Tri Prasetya, S.Pd.I
+           </div>
+           <div class="text-xs text-ink/50">
+            SDN Plumbungan
+           </div>
+          </div>
+          <div class="space-y-1.5 pt-1.5 border-t border-gold/20">
+           <div class="text-xs"><span class="font-medium text-forest">Mufrotul Mabruroh, S.Pd.I</span><br><span class="text-ink/50">SDN Cangkringsari</span>
+           </div>
+           <div class="text-xs"><span class="font-medium text-forest">Mochammad Rokim, S.H.I., S.Pd.</span><br><span class="text-ink/50">SDN Panjunan</span>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Job Deskripsi -->
+    <section id="jobdesc" class="page-section py-12 md:py-16 bg-sand">
+     <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-10">
+       <span class="text-gold text-xs font-semibold tracking-widest uppercase">Profil KKG</span>
+       <h2 class="font-display text-2xl md:text-4xl text-forest mt-2">Job Deskripsi</h2>
+       <div class="w-16 h-1 bg-gold mx-auto mt-4 rounded-full"></div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+       <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-gold">
+        <h4 class="font-bold text-forest mb-2 text-sm">Ketua</h4>
+        <p class="text-xs text-ink/60 leading-relaxed">Memimpin organisasi, mengkoordinasikan seluruh kegiatan, dan bertanggung jawab atas program kerja KKG PAI.</p>
+       </div>
+       <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-gold">
+        <h4 class="font-bold text-forest mb-2 text-sm">Wakil Ketua</h4>
+        <p class="text-xs text-ink/60 leading-relaxed">Membantu ketua dalam menjalankan tugas, mewakili ketua bila berhalangan, dan mengawasi pelaksanaan program.</p>
+       </div>
+       <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-gold">
+        <h4 class="font-bold text-forest mb-2 text-sm">Sekretaris</h4>
+        <p class="text-xs text-ink/60 leading-relaxed">Mengelola administrasi, membuat notulen rapat, surat-menyurat, dan dokumentasi kegiatan organisasi.</p>
+       </div>
+       <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-gold">
+        <h4 class="font-bold text-forest mb-2 text-sm">Bendahara</h4>
+        <p class="text-xs text-ink/60 leading-relaxed">Mengelola keuangan organisasi, membuat laporan keuangan, dan bertanggung jawab atas transparansi anggaran.</p>
+       </div>
+       <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-gold">
+        <h4 class="font-bold text-forest mb-2 text-sm">Sie. Kurikulum</h4>
+        <p class="text-xs text-ink/60 leading-relaxed">Mengembangkan materi pelatihan, menyusun modul pembelajaran, dan memfasilitasi diskusi kurikulum PAI.</p>
+       </div>
+       <div class="bg-white rounded-xl p-5 shadow-sm border-l-4 border-gold">
+        <h4 class="font-bold text-forest mb-2 text-sm">Sie. Humas</h4>
+        <p class="text-xs text-ink/60 leading-relaxed">Menjalin komunikasi dengan pihak eksternal, publikasi kegiatan, dan menjaga hubungan baik antar lembaga.</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- Program Kerja -->
+    <section id="program" class="page-section py-12 md:py-16 relative overflow-hidden bg-forest">
+     <div class="absolute inset-0 pattern-dots opacity-10"></div>
+     <div class="relative max-w-6xl mx-auto px-4">
+      <div class="text-center mb-10">
+       <span class="text-gold text-xs font-semibold tracking-widest uppercase">Kegiatan</span>
+       <h2 class="font-display text-2xl md:text-4xl text-white mt-2">Program Kerja</h2>
+       <div class="w-16 h-1 bg-gold mx-auto mt-4 rounded-full"></div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+       <div class="card-hover bg-white/10 backdrop-blur rounded-2xl p-6 border border-white/10">
+        <div class="text-gold font-bold text-3xl mb-1">
+         01
+        </div>
+        <h4 class="text-white font-semibold mb-2">Pelatihan Kurikulum Merdeka</h4>
+        <p class="text-white/50 text-sm">Workshop implementasi kurikulum merdeka untuk mata pelajaran PAI.</p>
+       </div>
+       <div class="card-hover bg-white/10 backdrop-blur rounded-2xl p-6 border border-white/10">
+        <div class="text-gold font-bold text-3xl mb-1">
+         02
+        </div>
+        <h4 class="text-white font-semibold mb-2">Supervisi Pembelajaran</h4>
+        <p class="text-white/50 text-sm">Kunjungan kelas dan pembinaan teknik mengajar PAI yang efektif.</p>
+       </div>
+       <div class="card-hover bg-white/10 backdrop-blur rounded-2xl p-6 border border-white/10">
+        <div class="text-gold font-bold text-3xl mb-1">
+         03
+        </div>
+        <h4 class="text-white font-semibold mb-2">Festival PAI</h4>
+        <p class="text-white/50 text-sm">Penyelenggaraan lomba-lomba keagamaan tingkat kecamatan.</p>
+       </div>
+       <div class="card-hover bg-white/10 backdrop-blur rounded-2xl p-6 border border-white/10">
+        <div class="text-gold font-bold text-3xl mb-1">
+         04
+        </div>
+        <h4 class="text-white font-semibold mb-2">Pengembangan Media Ajar</h4>
+        <p class="text-white/50 text-sm">Pelatihan pembuatan media pembelajaran digital untuk PAI.</p>
+       </div>
+       <div class="card-hover bg-white/10 backdrop-blur rounded-2xl p-6 border border-white/10">
+        <div class="text-gold font-bold text-3xl mb-1">
+         05
+        </div>
+        <h4 class="text-white font-semibold mb-2">Studi Banding</h4>
+        <p class="text-white/50 text-sm">Kunjungan ke KKG PAI daerah lain untuk bertukar pengalaman.</p>
+       </div>
+       <div class="card-hover bg-white/10 backdrop-blur rounded-2xl p-6 border border-white/10">
+        <div class="text-gold font-bold text-3xl mb-1">
+         06
+        </div>
+        <h4 class="text-white font-semibold mb-2">Pertemuan Rutin Bulanan</h4>
+        <p class="text-white/50 text-sm">Forum diskusi dan sharing pengalaman mengajar setiap bulan.</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- Berita -->
+    <section id="berita" class="page-section py-12 md:py-16 bg-sand">
+     <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-10">
+       <span class="text-gold text-xs font-semibold tracking-widest uppercase">Terbaru</span>
+       <h2 class="font-display text-2xl md:text-4xl text-forest mt-2">Berita</h2>
+       <div class="w-16 h-1 bg-gold mx-auto mt-4 rounded-full"></div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+       <article class="card-hover bg-white rounded-2xl overflow-hidden shadow-md group">
+        <div class="h-40 bg-gradient-to-br from-forest to-sage flex items-center justify-center">
+         <i data-lucide="newspaper" style="width:48px;height:48px;color:#c8a45c;opacity:0.6;"></i>
+        </div>
+        <div class="p-5">
+         <div class="flex items-center gap-2 mb-2">
+          <span class="text-xs bg-gold/20 text-gold px-2 py-0.5 rounded-full font-medium">Kegiatan</span> <span class="text-xs text-ink/40">15 Jan 2025</span>
+         </div>
+         <h3 class="font-bold text-forest group-hover:text-sage transition">Workshop Kurikulum Merdeka Sukses Digelar</h3>
+         <p class="text-sm text-ink/50 mt-2 line-clamp-2">Sebanyak 45 guru PAI mengikuti workshop implementasi kurikulum merdeka yang diselenggarakan di Aula Kecamatan.</p>
+        </div>
+       </article>
+       <article class="card-hover bg-white rounded-2xl overflow-hidden shadow-md group">
+        <div class="h-40 bg-gradient-to-br from-sage to-forest flex items-center justify-center">
+         <i data-lucide="trophy" style="width:48px;height:48px;color:#c8a45c;opacity:0.6;"></i>
+        </div>
+        <div class="p-5">
+         <div class="flex items-center gap-2 mb-2">
+          <span class="text-xs bg-gold/20 text-gold px-2 py-0.5 rounded-full font-medium">Prestasi</span> <span class="text-xs text-ink/40">20 Des 2024</span>
+         </div>
+         <h3 class="font-bold text-forest group-hover:text-sage transition">Siswa Sukodono Juara Tahfidz Tingkat Kabupaten</h3>
+         <p class="text-sm text-ink/50 mt-2 line-clamp-2">Prestasi membanggakan diraih oleh siswa binaan guru PAI Sukodono dalam lomba tahfidz tingkat Kabupaten Sidoarjo.</p>
+        </div>
+       </article>
+       <article class="card-hover bg-white rounded-2xl overflow-hidden shadow-md group">
+        <div class="h-40 bg-gradient-to-br from-forest via-sage to-forest flex items-center justify-center">
+         <i data-lucide="users" style="width:48px;height:48px;color:#c8a45c;opacity:0.6;"></i>
+        </div>
+        <div class="p-5">
+         <div class="flex items-center gap-2 mb-2">
+          <span class="text-xs bg-gold/20 text-gold px-2 py-0.5 rounded-full font-medium">Pertemuan</span> <span class="text-xs text-ink/40">10 Nov 2024</span>
+         </div>
+         <h3 class="font-bold text-forest group-hover:text-sage transition">Rapat Koordinasi Persiapan Festival PAI 2025</h3>
+         <p class="text-sm text-ink/50 mt-2 line-clamp-2">Pengurus KKG PAI mengadakan rapat untuk membahas persiapan Festival PAI yang akan dilaksanakan awal tahun depan.</p>
+        </div>
+       </article>
+      </div>
+     </div>
+    </section><!-- Galeri -->
+    <section id="galeri" class="page-section py-12 md:py-16">
+     <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-10">
+       <span class="text-gold text-xs font-semibold tracking-widest uppercase">Dokumentasi</span>
+       <h2 class="font-display text-2xl md:text-4xl text-forest mt-2">Galeri</h2>
+       <div class="w-16 h-1 bg-gold mx-auto mt-4 rounded-full"></div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4">
+       <div class="card-hover rounded-xl overflow-hidden aspect-square bg-gradient-to-br from-forest to-sage flex flex-col items-center justify-center p-4 cursor-pointer group">
+        <i data-lucide="book-open" style="width:32px;height:32px;color:#c8a45c;" class="group-hover:scale-110 transition-transform"></i> <span class="text-white text-xs mt-2 font-medium">Workshop 2024</span>
+       </div>
+       <div class="card-hover rounded-xl overflow-hidden aspect-square bg-gradient-to-br from-sage to-forest flex flex-col items-center justify-center p-4 cursor-pointer group">
+        <i data-lucide="award" style="width:32px;height:32px;color:#c8a45c;" class="group-hover:scale-110 transition-transform"></i> <span class="text-white text-xs mt-2 font-medium">Festival PAI</span>
+       </div>
+       <div class="card-hover rounded-xl overflow-hidden aspect-square bg-gradient-to-br from-forest via-sage to-forest flex flex-col items-center justify-center p-4 cursor-pointer group">
+        <i data-lucide="users" style="width:32px;height:32px;color:#c8a45c;" class="group-hover:scale-110 transition-transform"></i> <span class="text-white text-xs mt-2 font-medium">Pertemuan Rutin</span>
+       </div>
+       <div class="card-hover rounded-xl overflow-hidden aspect-square bg-gradient-to-br from-sage via-forest to-sage flex flex-col items-center justify-center p-4 cursor-pointer group">
+        <i data-lucide="map-pin" style="width:32px;height:32px;color:#c8a45c;" class="group-hover:scale-110 transition-transform"></i> <span class="text-white text-xs mt-2 font-medium">Studi Banding</span>
+       </div>
+       <div class="card-hover rounded-xl overflow-hidden aspect-square bg-gradient-to-br from-forest to-sage flex flex-col items-center justify-center p-4 cursor-pointer group">
+        <i data-lucide="mic" style="width:32px;height:32px;color:#c8a45c;" class="group-hover:scale-110 transition-transform"></i> <span class="text-white text-xs mt-2 font-medium">Lomba Adzan</span>
+       </div>
+       <div class="card-hover rounded-xl overflow-hidden aspect-square bg-gradient-to-br from-sage to-forest flex flex-col items-center justify-center p-4 cursor-pointer group">
+        <i data-lucide="pen-tool" style="width:32px;height:32px;color:#c8a45c;" class="group-hover:scale-110 transition-transform"></i> <span class="text-white text-xs mt-2 font-medium">Lomba Kaligrafi</span>
+       </div>
+      </div>
+     </div>
+    </section><!-- Kontak -->
+    <section id="kontak" class="page-section py-12 md:py-16 bg-sand">
+     <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-10">
+       <span class="text-gold text-xs font-semibold tracking-widest uppercase">Hubungi</span>
+       <h2 class="font-display text-2xl md:text-4xl text-forest mt-2">Kontak Kami</h2>
+       <div class="w-16 h-1 bg-gold mx-auto mt-4 rounded-full"></div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+       <div class="space-y-5">
+        <div class="flex items-start gap-4">
+         <div class="w-10 h-10 rounded-lg bg-forest flex items-center justify-center flex-shrink-0">
+          <i data-lucide="map-pin" style="width:18px;height:18px;color:#c8a45c;"></i>
+         </div>
+         <div>
+          <div class="font-semibold text-forest text-sm">
+           Alamat
+          </div>
+          <div id="contact-address" class="text-sm text-ink/60 mt-0.5">
+           Kecamatan Sukodono, Kabupaten Sidoarjo, Jawa Timur
+          </div>
+         </div>
+        </div>
+        <div class="flex items-start gap-4">
+         <div class="w-10 h-10 rounded-lg bg-forest flex items-center justify-center flex-shrink-0">
+          <i data-lucide="mail" style="width:18px;height:18px;color:#c8a45c;"></i>
+         </div>
+         <div>
+          <div class="font-semibold text-forest text-sm">
+           Email
+          </div>
+          <div id="contact-email" class="text-sm text-ink/60 mt-0.5">
+           kkgpai.sukodono@gmail.com
+          </div>
+         </div>
+        </div>
+        <div class="flex items-start gap-4">
+         <div class="w-10 h-10 rounded-lg bg-forest flex items-center justify-center flex-shrink-0">
+          <i data-lucide="phone" style="width:18px;height:18px;color:#c8a45c;"></i>
+         </div>
+         <div>
+          <div class="font-semibold text-forest text-sm">
+           Telepon
+          </div>
+          <div id="contact-phone" class="text-sm text-ink/60 mt-0.5">
+           +62 812-3456-7890
+          </div>
+         </div>
+        </div>
+       </div>
+       <form id="contact-form" class="bg-white rounded-2xl p-6 shadow-md space-y-4">
+        <div>
+         <label for="nama" class="text-sm font-medium text-forest block mb-1">Nama</label> <input id="nama" type="text" placeholder="Nama lengkap" class="w-full border border-sage/20 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition">
+        </div>
+        <div>
+         <label for="email" class="text-sm font-medium text-forest block mb-1">Email</label> <input id="email" type="email" placeholder="email@contoh.com" class="w-full border border-sage/20 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition">
+        </div>
+        <div>
+         <label for="pesan" class="text-sm font-medium text-forest block mb-1">Pesan</label> <textarea id="pesan" rows="3" placeholder="Tulis pesan Anda..." class="w-full border border-sage/20 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition resize-none"></textarea>
+        </div><button type="submit" class="w-full bg-forest text-white font-semibold py-2.5 rounded-lg hover:bg-sage transition flex items-center justify-center gap-2"> <i data-lucide="send" style="width:16px;height:16px;"></i> Kirim Pesan </button>
+        <div id="form-success" class="hidden text-center text-sm text-sage font-medium py-2 bg-sage/10 rounded-lg">
+         ✓ Pesan berhasil dikirim!
+        </div>
+       </form>
+      </div>
+     </div>
+    </section><!-- Footer -->
+    <footer class="bg-forest text-white py-10">
+     <div class="max-w-6xl mx-auto px-4">
+      <div class="grid sm:grid-cols-3 gap-8 mb-8">
+       <div>
+        <div class="flex items-center gap-3 mb-3">
+         <div class="w-8 h-8 rounded-full bg-gold flex items-center justify-center">
+          <span class="text-forest font-bold text-sm">K</span>
+         </div><span class="font-bold text-sm">KKGPAI Sukodono</span>
+        </div>
+        <p class="text-white/50 text-xs leading-relaxed">Kelompok Kerja Guru Pendidikan Agama Islam Kecamatan Sukodono, Sidoarjo.</p>
+       </div>
+       <div>
+        <h4 class="font-semibold text-gold text-sm mb-3">Menu</h4>
+        <div class="space-y-1.5">
+         <button onclick="showPage('beranda')" class="block text-white/50 hover:text-white text-xs transition">Beranda</button> <button onclick="showPage('festival')" class="block text-white/50 hover:text-white text-xs transition">Festival PAI</button> <button onclick="showPage('program')" class="block text-white/50 hover:text-white text-xs transition">Program Kerja</button> <button onclick="showPage('kontak')" class="block text-white/50 hover:text-white text-xs transition">Kontak</button>
+        </div>
+       </div>
+       <div>
+        <h4 class="font-semibold text-gold text-sm mb-3">Ikuti Kami</h4>
+        <div class="flex gap-3">
+         <span class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold/20 transition cursor-pointer"> <i data-lucide="facebook" style="width:14px;height:14px;"></i> </span> <span class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold/20 transition cursor-pointer"> <i data-lucide="instagram" style="width:14px;height:14px;"></i> </span> <span class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-gold/20 transition cursor-pointer"> <i data-lucide="youtube" style="width:14px;height:14px;"></i> </span>
+        </div>
+       </div>
+      </div>
+      <div class="border-t border-white/10 pt-6 text-center">
+       <p class="text-white/30 text-xs">© 2025 KKGPAI Kecamatan Sukodono. Hak cipta dilindungi.</p>
+      </div>
+     </div>
+    </footer>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      site_title: 'KKGPAI Kecamatan Sukodono',
+      hero_subtitle: 'Meningkatkan kompetensi dan profesionalisme Guru Pendidikan Agama Islam di Kecamatan Sukodono',
+      contact_address: 'Kecamatan Sukodono, Kabupaten Sidoarjo, Jawa Timur',
+      contact_email: 'kkgpai.sukodono@gmail.com',
+      contact_phone: '+62 812-3456-7890'
+    };
+
+    let currentPage = 'beranda';
+
+    function showPage(pageName) {
+      document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+      const page = document.getElementById(pageName);
+      if (page) {
+        page.classList.add('active');
+        currentPage = pageName;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll(`.nav-btn[data-page="${pageName}"]`).forEach(b => b.classList.add('active'));
+      closeMenu();
+    }
+
+    function applyConfig(config) {
+      const titleEl = document.querySelector('title');
+      if (titleEl) titleEl.textContent = config.site_title || defaultConfig.site_title;
+
+      const heroSub = document.querySelector('#hero-subtitle');
+      if (heroSub) heroSub.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+
+      const addr = document.getElementById('contact-address');
+      if (addr) addr.textContent = config.contact_address || defaultConfig.contact_address;
+      const em = document.getElementById('contact-email');
+      if (em) em.textContent = config.contact_email || defaultConfig.contact_email;
+      const ph = document.getElementById('contact-phone');
+      if (ph) ph.textContent = config.contact_phone || defaultConfig.contact_phone;
+    }
+
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => { applyConfig(config); },
+      mapToCapabilities: (config) => ({
+        recolorables: [],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['site_title', config.site_title || defaultConfig.site_title],
+        ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+        ['contact_address', config.contact_address || defaultConfig.contact_address],
+        ['contact_email', config.contact_email || defaultConfig.contact_email],
+        ['contact_phone', config.contact_phone || defaultConfig.contact_phone]
+      ])
+    });
+
+    const menuToggle = document.getElementById('menu-toggle');
+    const menuClose = document.getElementById('menu-close');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const overlay = document.getElementById('overlay');
+    const profilToggle = document.getElementById('profil-toggle');
+    const profilSubmenu = document.getElementById('profil-submenu');
+
+    function openMenu() {
+      mobileMenu.classList.add('open');
+      overlay.classList.add('open');
+    }
+
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      overlay.classList.remove('open');
+    }
+
+    menuToggle.addEventListener('click', openMenu);
+    menuClose.addEventListener('click', closeMenu);
+    overlay.addEventListener('click', closeMenu);
+
+    profilToggle.addEventListener('click', (e) => {
+      e.preventDefault();
+      profilSubmenu.classList.toggle('open');
+      const chevron = profilToggle.querySelector('i');
+      if (chevron) {
+        chevron.style.transform = profilSubmenu.classList.contains('open') ? 'rotate(180deg)' : '';
+      }
+    });
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const page = btn.getAttribute('data-page');
+        if (page) showPage(page);
+      });
+    });
+
+    document.getElementById('contact-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const s = document.getElementById('form-success');
+      s.classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => s.classList.add('hidden'), 3000);
+    });
+
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e8f2a7c503e3f31',t:'MTc3NTYyOTIyNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
